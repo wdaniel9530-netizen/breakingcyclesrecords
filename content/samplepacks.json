@@ -1,1 +1,13 @@
-{"items": []}
+{
+  "items": [
+    {
+      "published": true,
+      "title": "Brostep pack ",
+      "artwork": "/assets/uploads/e8ccb7f3-66e9-4f17-ade5-7cdd0bee35bb.jpeg",
+      "description": "The best sound and amazing samples of the Dubstep and brostep world",
+      "price": "$400",
+      "preview": "/assets/uploads/brostep-11bpm.mp3",
+      "purchase_url": "Www.pollitos.com"
+    }
+  ]
+}
