@@ -2,13 +2,13 @@
   "home": {
     "size": 16,
     "accent": "#53f5d4",
-    "border": "#ff0505",
+    "border": "#ebe8e8",
     "text": "#c2cfce",
     "background": "#050809",
     "font": "Arial",
     "button": "#53f5d4",
     "headline": "Rewind the Future",
-    "artwork": "/assets/uploads/abd252ae-8e50-4e7b-810a-040a2e530c9a.jpeg",
+    "artwork": "/assets/uploads/783c843b-bc34-4bdc-abf6-240974a97f4d.jpeg",
     "title": "#f5f8f7"
   },
   "releases": {
