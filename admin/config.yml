@@ -2,6 +2,8 @@ backend:
   name: github
   repo: wdaniel9530-netizen/breakingcyclesrecords
   branch: main
+  base_url: https://api.netlify.com
+  auth_endpoint: auth
 media_folder: assets/uploads
 public_folder: /assets/uploads
 collections:
@@ -276,3 +278,49 @@ collections:
         min: 12
         max: 30
         value_type: int
+  - name: samplepacks
+    label: Sample Packs
+    file: content/samplepacks.json
+    fields:
+    - name: items
+      label: Sample Packs
+      widget: list
+      required: false
+      fields:
+      - name: title
+        label: Título
+        widget: string
+        required: true
+      - name: artwork
+        label: Portada
+        widget: image
+        required: true
+      - name: description
+        label: Descripción
+        widget: text
+        required: true
+      - name: price
+        label: Precio
+        widget: string
+        required: false
+      - name: soundcloud_url
+        label: SoundCloud preview URL
+        widget: string
+        required: false
+      - name: preview
+        label: Archivo de audio preview
+        widget: file
+        required: false
+      - name: purchase_url
+        label: Purchase URL
+        widget: string
+        required: true
+      - name: button_text
+        label: Texto del botón
+        widget: string
+        required: false
+      - name: published
+        label: Publicado
+        widget: boolean
+        required: true
+        default: true
