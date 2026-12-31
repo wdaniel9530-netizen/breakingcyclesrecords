@@ -1,15 +1,15 @@
 {
   "home": {
-    "background": "#050809",
-    "title": "#f5f8f7",
-    "text": "#c2cfce",
-    "accent": "#53f5d4",
-    "button": "#53f5d4",
-    "border": "#233030",
-    "font": "Arial",
     "size": 16,
-    "artwork": "/assets/image-0.webp",
-    "headline": "Rewind the Future"
+    "accent": "#53f5d4",
+    "border": "#ff0505",
+    "text": "#c2cfce",
+    "background": "#050809",
+    "font": "Arial",
+    "button": "#53f5d4",
+    "headline": "Rewind the Future",
+    "artwork": "/assets/uploads/abd252ae-8e50-4e7b-810a-040a2e530c9a.jpeg",
+    "title": "#f5f8f7"
   },
   "releases": {
     "background": "#050809",
