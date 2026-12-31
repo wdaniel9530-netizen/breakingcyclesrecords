@@ -120,7 +120,7 @@ footer div{display:flex;gap:24px;color:white}
 @media(max-width:365px){.demo svg{display:none}nav{gap:3.5vw}.label{font-size:16px}.line a{font-size:11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
-body{min-height:100vh;display:flex;flex-direction:column}main{flex:1}nav a{color:var(--text)!important}nav a[aria-current=page]{color:var(--a)!important}nav a:after{transform:scaleX(0)!important}nav a[aria-current=page]:after{transform:scaleX(1)!important}.demo{background:var(--button,var(--a))}main h2,main h3,main strong,.stage p{color:var(--title,var(--text))}main .grid p,main .artist-copy p{color:var(--text)}.profile{border-color:var(--border)}footer{border-color:var(--border)}</style>
+body{min-height:100vh;display:flex;flex-direction:column}main{flex:1}nav a{color:var(--text)!important}nav a[aria-current=page]{color:var(--a)!important}nav a:after{transform:scaleX(0)!important}nav a[aria-current=page]:after{transform:scaleX(1)!important}.demo{background:var(--button,var(--a))}main h2,main h3,main strong,.stage p{color:var(--title,var(--text))}main .grid p,main .artist-copy p{color:var(--text)}.profile{border-color:var(--border)}footer{border-color:var(--border)}.editable-description{white-space:pre-line;line-height:1.6;margin:0 0 18px;overflow-wrap:anywhere}.editable-description:empty{display:none}</style>
 </head>
 <body data-page="home" id="inicio">
 <header>
@@ -135,7 +135,8 @@ body{min-height:100vh;display:flex;flex-direction:column}main{flex:1}nav a{color
 <p class="f-sans">Rewind the <span>Future</span></p>
 </div>
 <section class="wrap" id="soundcloud">
-<div class="line"><h2 class="label"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" viewbox="0 0 26 24"><path d="M3 10v5m5-9v13M13 3v18m5-14v10m5-8v5"></path></svg>SoundCloud</h2><a href="https://soundcloud.com/breaking-cycles-ww">Profile</a></div>
+<div class="line"><h2 class="label"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" viewbox="0 0 26 24"><path d="M3 10v5m5-9v13M13 3v18m5-14v10m5-8v5"></path></svg><span id="player-title">SoundCloud</span></h2><a href="https://soundcloud.com/breaking-cycles-ww">Profile</a></div>
+<p class="editable-description" id="editable-description"></p>
 <div class="player" id="player"><iframe allow="autoplay" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fbreaking-cycles-ww&amp;color=%2351f8d7&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false" title="Breaking Cycles Records on SoundCloud"></iframe></div>
 </section>
 

@@ -1,15 +1,17 @@
 {
   "home": {
-    "size": 16,
-    "accent": "#53f5d4",
-    "border": "#ebe8e8",
-    "text": "#c2cfce",
     "background": "#050809",
-    "font": "Arial",
+    "title": "#f5f8f7",
+    "text": "#c2cfce",
+    "accent": "#53f5d4",
     "button": "#53f5d4",
+    "border": "#233030",
+    "font": "Arial",
+    "size": 16,
+    "artwork": "/assets/image-0.webp",
     "headline": "Rewind the Future",
-    "artwork": "/assets/uploads/3d3545d4-646b-4f79-bd55-9de816f6681e.png",
-    "title": "#f5f8f7"
+    "description": "",
+    "soundcloud_url": "https://soundcloud.com/breaking-cycles-ww"
   },
   "releases": {
     "background": "#050809",
@@ -39,7 +41,10 @@
     "button": "#53f5d4",
     "border": "#233030",
     "font": "Arial",
-    "size": 16
+    "size": 16,
+    "description": "",
+    "soundcloud_url": "https://soundcloud.com/breaking-cycles-ww",
+    "player_title": "SoundCloud"
   },
   "header": {
     "background": "#050809",

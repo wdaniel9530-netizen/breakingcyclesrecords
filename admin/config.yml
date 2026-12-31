@@ -1,17 +1,8 @@
 backend:
-
   name: github
-
   repo: wdaniel9530-netizen/breakingcyclesrecords
-
   branch: main
-
-  base_url: https://api.netlify.com
-
-  auth_endpoint: auth
-
 media_folder: assets/uploads
-
 public_folder: /assets/uploads
 collections:
 - name: content
@@ -105,6 +96,14 @@ collections:
       - label: Eslogan
         name: headline
         widget: string
+      - label: Descripción
+        name: description
+        widget: text
+        required: false
+      - label: Enlace de SoundCloud
+        name: soundcloud_url
+        widget: string
+        default: https://soundcloud.com/breaking-cycles-ww
     - name: releases
       label: Lanzamientos
       widget: object
@@ -201,6 +200,18 @@ collections:
         min: 12
         max: 30
         value_type: int
+      - label: Título de SoundCloud
+        name: player_title
+        widget: string
+        default: SoundCloud
+      - label: Descripción
+        name: description
+        widget: text
+        required: false
+      - label: Enlace de SoundCloud
+        name: soundcloud_url
+        widget: string
+        default: https://soundcloud.com/breaking-cycles-ww
     - name: header
       label: Encabezado
       widget: object
