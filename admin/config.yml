@@ -1,0 +1,258 @@
+backend:
+  name: github
+  repo: wdaniel9530-netizen/breakingcyclesrecords
+  branch: main
+media_folder: assets/uploads
+public_folder: /assets/uploads
+collections:
+- name: content
+  label: Contenido y diseño
+  files:
+  - name: releases
+    label: Lanzamientos
+    file: content/releases.json
+    fields:
+    - name: items
+      label: Lanzamientos
+      widget: list
+      fields:
+      - label: Título
+        name: title
+        widget: string
+      - label: Artista
+        name: artist
+        widget: string
+      - label: Artwork
+        name: artwork
+        widget: image
+      - label: Enlace
+        name: link
+        widget: string
+  - name: artists
+    label: Artistas
+    file: content/artists.json
+    fields:
+    - name: items
+      label: Artistas
+      widget: list
+      fields:
+      - label: Nombre
+        name: name
+        widget: string
+      - label: Biografía
+        name: bio
+        widget: text
+      - label: Portada
+        name: artwork
+        widget: image
+      - label: Enlace
+        name: link
+        widget: string
+        required: false
+  - name: settings
+    label: Colores por sección
+    file: content/settings.json
+    fields:
+    - name: home
+      label: Inicio
+      widget: object
+      fields:
+      - label: Fondo
+        name: background
+        widget: color
+      - label: Título
+        name: title
+        widget: color
+      - label: Texto
+        name: text
+        widget: color
+      - label: Acento
+        name: accent
+        widget: color
+      - label: Botón
+        name: button
+        widget: color
+      - label: Borde
+        name: border
+        widget: color
+      - label: Fuente
+        name: font
+        widget: select
+        options: &id001
+        - Arial
+        - Verdana
+        - Georgia
+        - Courier New
+        - Impact
+      - label: Tamaño texto
+        name: size
+        widget: number
+        min: 12
+        max: 30
+        value_type: int
+      - label: Portada
+        name: artwork
+        widget: image
+      - label: Eslogan
+        name: headline
+        widget: string
+    - name: releases
+      label: Lanzamientos
+      widget: object
+      fields:
+      - label: Fondo
+        name: background
+        widget: color
+      - label: Título
+        name: title
+        widget: color
+      - label: Texto
+        name: text
+        widget: color
+      - label: Acento
+        name: accent
+        widget: color
+      - label: Botón
+        name: button
+        widget: color
+      - label: Borde
+        name: border
+        widget: color
+      - label: Fuente
+        name: font
+        widget: select
+        options: *id001
+      - label: Tamaño texto
+        name: size
+        widget: number
+        min: 12
+        max: 30
+        value_type: int
+    - name: artists
+      label: Artistas
+      widget: object
+      fields:
+      - label: Fondo
+        name: background
+        widget: color
+      - label: Título
+        name: title
+        widget: color
+      - label: Texto
+        name: text
+        widget: color
+      - label: Acento
+        name: accent
+        widget: color
+      - label: Botón
+        name: button
+        widget: color
+      - label: Borde
+        name: border
+        widget: color
+      - label: Fuente
+        name: font
+        widget: select
+        options: *id001
+      - label: Tamaño texto
+        name: size
+        widget: number
+        min: 12
+        max: 30
+        value_type: int
+    - name: soundcloud
+      label: SoundCloud
+      widget: object
+      fields:
+      - label: Fondo
+        name: background
+        widget: color
+      - label: Título
+        name: title
+        widget: color
+      - label: Texto
+        name: text
+        widget: color
+      - label: Acento
+        name: accent
+        widget: color
+      - label: Botón
+        name: button
+        widget: color
+      - label: Borde
+        name: border
+        widget: color
+      - label: Fuente
+        name: font
+        widget: select
+        options: *id001
+      - label: Tamaño texto
+        name: size
+        widget: number
+        min: 12
+        max: 30
+        value_type: int
+    - name: header
+      label: Encabezado
+      widget: object
+      fields:
+      - label: Fondo
+        name: background
+        widget: color
+      - label: Título
+        name: title
+        widget: color
+      - label: Texto
+        name: text
+        widget: color
+      - label: Acento
+        name: accent
+        widget: color
+      - label: Botón
+        name: button
+        widget: color
+      - label: Borde
+        name: border
+        widget: color
+      - label: Fuente
+        name: font
+        widget: select
+        options: *id001
+      - label: Tamaño texto
+        name: size
+        widget: number
+        min: 12
+        max: 30
+        value_type: int
+    - name: footer
+      label: Pie de página
+      widget: object
+      fields:
+      - label: Fondo
+        name: background
+        widget: color
+      - label: Título
+        name: title
+        widget: color
+      - label: Texto
+        name: text
+        widget: color
+      - label: Acento
+        name: accent
+        widget: color
+      - label: Botón
+        name: button
+        widget: color
+      - label: Borde
+        name: border
+        widget: color
+      - label: Fuente
+        name: font
+        widget: select
+        options: *id001
+      - label: Tamaño texto
+        name: size
+        widget: number
+        min: 12
+        max: 30
+        value_type: int
