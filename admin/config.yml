@@ -1,8 +1,17 @@
 backend:
+
   name: github
+
   repo: wdaniel9530-netizen/breakingcyclesrecords
+
   branch: main
+
+  base_url: https://api.netlify.com
+
+  auth_endpoint: auth
+
 media_folder: assets/uploads
+
 public_folder: /assets/uploads
 collections:
 - name: content
