@@ -1,2 +1,3 @@
 # Breaking Cycles Records
 Subir el contenido de esta carpeta a la raíz del repositorio GitHub. Netlify debe publicar la raíz sin comando de compilación. El panel está en /admin/. Configurar primero el proveedor OAuth GitHub compatible con Decap CMS en Netlify (o un servidor OAuth compatible y su base_url/auth_endpoint en admin/config.yml). No incluir secretos en GitHub. Confirmar que la rama sea main. Solo usuarios autorizados con escritura al repositorio pueden publicar. Probar inicio de sesión, edición, commit y despliegue. La vista previa del CMS es genérica, no una réplica exacta del sitio. Los enlaces del reproductor oficial permanecen fijos. Las páginas conservan el HTML original como respaldo; los datos JSON se cargan al abrirlas.
+Website updated.
