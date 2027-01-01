@@ -18,6 +18,8 @@
     vocals: [['vocals','Vocal Chops'],['shouts','Shouts'],['lowchops','Low Chops']],
     fx: [['fx','FX Combo'],['lasers','Lasers'],['impacts','Impacts'],['risers','Risers']]
   };
+  const included = new Map(Object.values(examples).flat().map(([key]) =>
+    ['/sample-packs/build-your-drop/loops/'+key+'.mp3',key]));
   const clamp = (raw,defaultValue,min,max) =>
     raw == null || raw === '' || !Number.isFinite(+raw) ? defaultValue : Math.max(min,Math.min(max,+raw));
   function storeLink(value) {
@@ -61,20 +63,27 @@
       const choices=Array.isArray(cfgTrack.sounds)?cfgTrack.sounds:[];
       const sounds=choices.filter(o=>o && o.published !== false).map(o=>{
         const url=fileURL(o.file);
-        return {url,name:String(o.name||'Sample').trim()||'Sample',pattern:String(o.pattern||'loop8')};
+        const clip={url,name:String(o.name||'Sample').trim()||'Sample',pattern:String(o.pattern||'loop8')};
+        // Retain the original gain, MP3 trimming and waveform for the built-in clips.
+        if(url) {
+          const src=new URL(url);
+          if(src.origin===location.origin && included.has(src.pathname)) clip.key=included.get(src.pathname);
+        }
+        return clip;
       }).filter(o=>o.url);
       return {id,name,hue:color(visual[id],hue),level:Math.round(clamp(cfgTrack.volume,90,0,100)),sounds};
     });
     const configured=channels.some(([id])=>Array.isArray(cfg[id]?.sounds)&&cfg[id].sounds.length);
-    const demo=!configured && cfg.mode!=='own';
-    if(demo) for(const track of tracks) {
+    const automatic=!configured && cfg.mode!=='own';
+    if(automatic) for(const track of tracks) {
       track.sounds=examples[track.id].map(([key,name],i)=>({
         url:'./loops/'+key+'.mp3',name,key,pattern:i===0?'loop8':'loop4'
       }));
     }
     const enabled=cfg.mode!=='off' && tracks.some(t=>t.sounds.length);
-    const bpm=demo?150:clamp(cfg.bpm,150,50,250);
-    const key=demo?'F Minor':String(cfg.key||'').trim();
+    const demo=automatic || (enabled && tracks.every(t=>t.sounds.every(s=>s.key)));
+    const bpm=automatic?150:clamp(cfg.bpm,150,50,250);
+    const key=automatic?'F Minor':String(cfg.key||'').trim();
     return {enabled, demo, tracks, appearance, bpm, key, duration:8*4*60/bpm,
       title:String(pack.title||'Sample Pack').trim(),purchase: storeLink(pack.purchase_url)};
   }

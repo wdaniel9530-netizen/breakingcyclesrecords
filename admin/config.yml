@@ -279,113 +279,32 @@ collections:
         max: 30
         value_type: int
   - name: samplepacks
-    label: Sample Packs
+    label: Sample Packs y Sampler
     file: content/samplepacks.json
     fields:
     - name: items
       label: Sample Packs
       widget: list
+      label_singular: Pack
+      collapsed: false
+      summary: '{{fields.title}} · Sampler'
       required: false
       fields:
       - name: title
         label: Título
         widget: string
         required: true
-      - name: artwork
-        label: Portada
-        widget: image
-        required: true
-      - name: description
-        label: Descripción
-        widget: text
-        required: true
-      - name: collection
-        label: Colección / serie
-        widget: string
-        required: false
-      - name: sample_count
-        label: Cantidad de samples
-        widget: string
-        required: false
-      - name: audio_format
-        label: Formato de audio
-        widget: string
-        required: false
-      - name: license
-        label: Licencia
-        widget: string
-        required: false
-      - name: price
-        label: Precio
-        widget: string
-        required: false
-      - name: soundcloud_url
-        label: SoundCloud preview URL
-        widget: string
-        required: false
-      - name: preview
-        label: Archivo de audio preview
-        widget: file
-        required: false
-      - name: purchase_url
-        label: Purchase URL
-        widget: string
-        required: false
-        hint: Pegá la URL completa de la tienda con https:// para activar GET THIS PACK en la ficha y en el sampler.
-      - name: button_text
-        label: Texto del botón
-        widget: string
-        required: false
-      - name: published
-        label: Publicado
-        widget: boolean
-        required: true
-        default: true
       - name: sampler
-        label: Build Your Drop · Sampler
+        label: Sampler · Build Your Drop
         widget: object
         required: false
-        collapsed: true
+        collapsed: false
         fields:
-        - name: mode
-          label: Mostrar el sampler
-          widget: select
-          required: false
-          default: auto
-          options:
-          - label: Automático · demo si no hay audios propios
-            value: auto
-          - label: Solo mis sonidos
-            value: own
-          - label: Oculto
-            value: 'off'
-          hint: Al agregar tu primer archivo, tus sonidos reemplazan la demo completa. Los canales vacíos quedan inactivos. En Solo mis sonidos, un pack vacío
-            no muestra el botón.
-        - name: bpm
-          label: Tempo de los loops (BPM)
-          widget: number
-          required: false
-          min: 50
-          max: 250
-          step: 1
-          value_type: int
-          default: 150
-          hint: Exportá todos los loops con el mismo tempo, en 4/4. La demo usa 150 BPM.
-        - name: key
-          label: Tonalidad
-          widget: string
-          required: false
-          hint: Por ejemplo, F Minor. La demo usa F Minor.
-        - name: slug
-          label: Identificador fijo del enlace
-          widget: string
-          required: false
-          hint: Opcional. Ejemplo brostep-vol-1. Usá uno diferente por pack para conservar su enlace si le cambiás el título.
         - name: appearance
           label: Imagen y colores
           widget: object
           required: false
-          collapsed: true
+          collapsed: false
           fields:
           - name: image
             label: Imagen del sampler
@@ -509,7 +428,9 @@ collections:
             value_type: int
           - name: sounds
             label: Sonidos
+            label_singular: Sonido
             widget: list
+            default: []
             required: false
             collapsed: true
             summary: '{{fields.name}}'
@@ -571,7 +492,9 @@ collections:
             value_type: int
           - name: sounds
             label: Sonidos
+            label_singular: Sonido
             widget: list
+            default: []
             required: false
             collapsed: true
             summary: '{{fields.name}}'
@@ -633,7 +556,9 @@ collections:
             value_type: int
           - name: sounds
             label: Sonidos
+            label_singular: Sonido
             widget: list
+            default: []
             required: false
             collapsed: true
             summary: '{{fields.name}}'
@@ -695,7 +620,9 @@ collections:
             value_type: int
           - name: sounds
             label: Sonidos
+            label_singular: Sonido
             widget: list
+            default: []
             required: false
             collapsed: true
             summary: '{{fields.name}}'
@@ -757,7 +684,9 @@ collections:
             value_type: int
           - name: sounds
             label: Sonidos
+            label_singular: Sonido
             widget: list
+            default: []
             required: false
             collapsed: true
             summary: '{{fields.name}}'
@@ -802,3 +731,87 @@ collections:
               widget: boolean
               required: false
               default: true
+        - name: mode
+          label: Mostrar el sampler
+          widget: select
+          required: false
+          default: auto
+          options:
+          - label: Automático · demo si no hay audios propios
+            value: auto
+          - label: Solo mis sonidos
+            value: own
+          - label: Oculto
+            value: 'off'
+          hint: Al agregar tu primer archivo, tus sonidos reemplazan la demo completa. Los canales vacíos quedan inactivos. En Solo mis sonidos, un pack vacío
+            no muestra el botón.
+        - name: bpm
+          label: Tempo de los loops (BPM)
+          widget: number
+          required: false
+          min: 50
+          max: 250
+          step: 1
+          value_type: int
+          default: 150
+          hint: Exportá todos los loops con el mismo tempo, en 4/4. La demo usa 150 BPM.
+        - name: key
+          label: Tonalidad
+          widget: string
+          required: false
+          hint: Por ejemplo, F Minor. La demo usa F Minor.
+        - name: slug
+          label: Identificador fijo del enlace
+          widget: string
+          required: false
+          hint: Opcional. Ejemplo brostep-vol-1. Usá uno diferente por pack para conservar su enlace si le cambiás el título.
+      - name: artwork
+        label: Portada
+        widget: image
+        required: true
+      - name: description
+        label: Descripción
+        widget: text
+        required: true
+      - name: collection
+        label: Colección / serie
+        widget: string
+        required: false
+      - name: sample_count
+        label: Cantidad de samples
+        widget: string
+        required: false
+      - name: audio_format
+        label: Formato de audio
+        widget: string
+        required: false
+      - name: license
+        label: Licencia
+        widget: string
+        required: false
+      - name: price
+        label: Precio
+        widget: string
+        required: false
+      - name: soundcloud_url
+        label: SoundCloud preview URL
+        widget: string
+        required: false
+      - name: preview
+        label: Archivo de audio preview
+        widget: file
+        required: false
+      - name: purchase_url
+        label: Purchase URL
+        widget: string
+        required: false
+        hint: Pegá la URL completa de la tienda con https:// para activar GET THIS PACK en la ficha y en el sampler.
+      - name: button_text
+        label: Texto del botón
+        widget: string
+        required: false
+      - name: published
+        label: Publicado
+        widget: boolean
+        required: true
+        default: true

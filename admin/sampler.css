@@ -1,0 +1,64 @@
+/* Local styles for the per-pack controls inside the standard Decap form. */
+.bcr-sampler {
+  --bcr-mint:#63f2ce;
+  color:#22313b;
+  background:#f6f8fa;
+  border:1px solid #cad3d9;
+  border-radius:12px;
+  overflow-wrap:anywhere;
+  font:400 14px/1.5 system-ui,sans-serif;
+  min-width:0
+}
+.bcr-sampler [hidden]{display:none!important}
+.bcr-bar,.bcr-tabs{background:#101b20;color:#fafdff;display:flex;align-items:center;gap:6px}
+.bcr-bar{border-radius:11px 11px 0 0;justify-content:space-between;padding:10px 14px 7px}
+.bcr-bar strong{font-weight:800;letter-spacing:-.4px;font-size:17px}
+.bcr-bar:has(button[aria-expanded=false]){border-radius:11px}
+.bcr-tabs{padding:4px 12px 14px;flex-wrap:wrap}
+.bcr-sampler .bcr-tabs button,.bcr-sampler .bcr-bar button,.bcr-sampler .bcr-demo{
+  color:inherit;background:#28383e;border:0;font:650 14px/1.25 system-ui,sans-serif;
+  cursor:pointer;padding:10px 12px;border-radius:7px;min-height:42px;white-space:normal
+}
+.bcr-sampler .bcr-bar button{background:transparent;color:var(--bcr-mint);padding-inline:6px}
+.bcr-sampler .bcr-tabs button{flex:1 1 auto}
+.bcr-sampler .bcr-tabs button[aria-pressed=true]{background:var(--bcr-mint);color:#092222}
+.bcr-sampler .bcr-demo{color:#fff;background:#09604f;padding-inline:16px}
+.bcr-sampler .bcr-tabs button:focus-visible,.bcr-sampler .bcr-bar button:focus-visible,.bcr-sampler .bcr-demo:focus-visible{outline:3px solid #2899f4;outline-offset:1px}
+.bcr-panel{padding:18px 12px 8px}
+.bcr-instructions,.bcr-sampler .bcr-hint{margin:0 3px 20px;color:#435662}
+.bcr-sampler .bcr-hint{margin:12px;color:#84350c}
+.bcr-instructions p{margin:0 0 9px}
+.bcr-instructions b{color:#076550}
+@media(max-width:640px){
+  .bcr-sampler .bcr-tabs{padding:4px 6px 10px;gap:4px}
+  .bcr-sampler .bcr-tabs button{padding:7px 6px;min-height:44px;font-size:13px}
+  .bcr-panel{padding:16px 5px 6px}
+  .bcr-sampler input:not([type=checkbox]){max-width:100%;font-size:16px}
+}
+.bcr-small-preview{display:none}
+.bcr-panel [class*="-ControlContainer"]:has(>.bcr-appearance)>[class*="-ControlTopbar"]{display:none}
+.bcr-panel [class*="-ControlContainer"]:has(>.bcr-appearance){margin-top:0}
+.bcr-appearance>[class*="-ControlContainer"]:first-child{margin-top:10px}
+@media(max-width:800px){
+  /* Only the Sample Packs editor uses this layout. The library and the other files stay native. */
+  .bcr-pack-page #nc-root [class*="-EditorContainer"],
+  .bcr-pack-page #nc-root [class*="-ToolbarContainer"],
+  .bcr-pack-page #nc-root [class*="-Editor "]{
+    min-width:0!important;width:100%!important;max-width:100vw!important
+  }
+  .bcr-pack-page #nc-root [class*="-ToolbarSectionBackLink"]{width:auto;min-width:0;flex:1 1 auto;padding-inline:10px}
+  .bcr-pack-page #nc-root [class*="-BackCollection"],
+  .bcr-pack-page #nc-root [class*="-ToolbarSubSectionLast"],
+  .bcr-pack-page #nc-root [class*="-ViewControls"],
+  .bcr-pack-page #nc-root .SplitPane>.Resizer,
+  .bcr-pack-page #nc-root .SplitPane>.Pane2{display:none!important}
+  .bcr-pack-page #nc-root [class*="-ToolbarSectionMain"]{min-width:0;flex:0 0 auto;padding:0}
+  .bcr-pack-page #nc-root [class*="-ToolbarSectionMeta"]{padding-inline:9px}
+  .bcr-pack-page #nc-root [class*="-BackStatus"]{font-size:10px;white-space:normal}
+  .bcr-pack-page #nc-root .SplitPane>.Pane1{flex:1 1 100%!important;min-width:0!important;width:100%!important}
+  .bcr-pack-page #nc-root [class*="-ControlPaneContainer"]{min-width:0!important;max-width:100%!important}
+  .bcr-pack-page #nc-root .bcr-small-preview{display:block;padding:0 8px}
+  .bcr-sampler .bcr-small-preview>button{background:transparent;color:#075c53;font:650 14px system-ui,sans-serif;border:0;cursor:pointer;min-height:43px}
+  .bcr-panel [class*="-ControlContainer"]{min-width:0}
+  .bcr-panel [class*="-ControlContainer"] button{max-width:100%;white-space:normal}
+}
