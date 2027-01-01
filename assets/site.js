@@ -16,7 +16,7 @@ function style(el,s){if(!el||!s)return;for(const [k,v] of Object.entries({a:s.ac
     return frame;
   }
 
-  function product(pack) {
+  function product(pack, mixer) {
     const card = el('article', '', 'pack');
     const copy = el('div', '', 'pack-copy');
     const title = (pack.title || '').trim();
@@ -69,7 +69,19 @@ function style(el,s){if(!el||!s)return;for(const [k,v] of Object.entries({a:s.ac
       copy.append(alternate);
     }
     if (pack.price) copy.append(el('strong', pack.price));
-    const purchase = link(pack.purchase_url);
+    if (mixer?.enabled) {
+      card.id = 'pack-' + mixer.id;
+      const launch = el('a', '', 'open-sampler');
+      launch.href = '/sample-packs/build-your-drop/?pack=' + encodeURIComponent(mixer.id);
+      launch.append(el('span', 'Build Your Drop'));
+      if (mixer.demo) launch.append(el('small', 'Demo'));
+      launch.addEventListener('click', () => {
+        grid.querySelectorAll('audio').forEach(audio => audio.pause());
+        grid.querySelectorAll('details[open]').forEach(panel => panel.open = false);
+      });
+      copy.append(launch);
+    }
+    const purchase = mixer ? mixer.purchase : link(pack.purchase_url);
     if (purchase) {
       const label = String(pack.button_text || '').replace(/[↗➚➜➝→⟶⇗⬈\uFE0F]+/gu, '').trim();
       const button = el('a', label || 'GET THIS PACK', 'pack-buy');
@@ -84,7 +96,9 @@ function style(el,s){if(!el||!s)return;for(const [k,v] of Object.entries({a:s.ac
 
   get('samplepacks').then(data => {
     const visible = (data.items || []).filter(p => p.published !== false);
-    for (const pack of visible) grid.append(product(pack));
+    const mixers = window.BCRDropCatalog?.catalog(visible);
+    for (const [index, pack] of visible.entries()) grid.append(product(pack, mixers?.[index]));
+    if (location.hash.startsWith('#pack-')) document.getElementById(location.hash.slice(1))?.scrollIntoView();
     if (!visible.length) grid.append(el('p', 'New sound libraries coming soon.', 'pack-empty'));
   }).catch(() => grid.append(el('p', 'Catalog temporarily unavailable.', 'pack-empty')));
 })();

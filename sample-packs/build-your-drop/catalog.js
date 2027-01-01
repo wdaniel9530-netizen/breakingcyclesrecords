@@ -1,0 +1,92 @@
+'use strict';
+// Shared by the pack catalog and its mixer. Content comes from Decap, never from the query string.
+(() => {
+  const channels = [
+    ['drums','Drums','#54f3c7'],
+    ['basses','Basses','#b196ff'],
+    ['synths','Synths','#66bafa'],
+    ['vocals','Vocals','#ffa873'],
+    ['fx','FX','#f984bc']
+  ];
+  const examples = {
+    drums: Array.from({length:10},(_,i)=>{
+      const n=String(i+1).padStart(2,'0');
+      return [i===0 ? 'drums' : 'drums'+n, 'Drum Loop '+n];
+    }),
+    basses: [['basses','Yoi Bass'],['growls','Growls'],['screeches','Screeches']],
+    synths: [['synths','Chords'],['lead','Lead'],['stabs','Stabs']],
+    vocals: [['vocals','Vocal Chops'],['shouts','Shouts'],['lowchops','Low Chops']],
+    fx: [['fx','FX Combo'],['lasers','Lasers'],['impacts','Impacts'],['risers','Risers']]
+  };
+  const clamp = (raw,defaultValue,min,max) =>
+    raw == null || raw === '' || !Number.isFinite(+raw) ? defaultValue : Math.max(min,Math.min(max,+raw));
+  function storeLink(value) {
+    const raw=String(value||'').trim();
+    if(!/^https?:\/\//i.test(raw)) return null;
+    try {
+      const u=new URL(raw);
+      if(!u.hostname || u.username || u.password )return null;
+      return u.href;
+    } catch { return null; }
+  }
+  function fileURL(value) {
+    const raw=String(value||'').trim();
+    if(!raw || !/^(?:\/(?!\/)|https?:\/\/|assets\/)/i.test(raw))return null;
+    try{
+      const u=new URL(raw,location.origin+'/');
+      return (u.origin===location.origin||u.protocol==='https:')&&!u.username&&!u.password?u.href:null;
+    }catch{return null}
+  }
+  const slug=value=>String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+    .replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'pack';
+  function color(value, fallback) {
+    const hex=String(value||'').trim();
+    return /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(hex) ? hex : fallback;
+  }
+  function optionsFor(pack) {
+    const cfg = pack.sampler || {};
+    const visual = cfg.appearance || {};
+    const appearance = {
+      image: fileURL(visual.image),
+      fit: visual.fit==='contain' ? 'contain' : 'cover',
+      zoom: clamp(visual.zoom,100,50,200),
+      x: clamp(visual.x,50,0,100),
+      y: clamp(visual.y,50,0,100),
+      darkness: clamp(visual.darkness,0,0,100),
+      titleColor: color(visual.titleColor,'#fafbfc'),
+      dropColor: color(visual.dropColor,'#55f5d0')
+    };
+    const tracks = channels.map(([id,name,hue])=>{
+      const cfgTrack=cfg[id]||{};
+      const choices=Array.isArray(cfgTrack.sounds)?cfgTrack.sounds:[];
+      const sounds=choices.filter(o=>o && o.published !== false).map(o=>{
+        const url=fileURL(o.file);
+        return {url,name:String(o.name||'Sample').trim()||'Sample',pattern:String(o.pattern||'loop8')};
+      }).filter(o=>o.url);
+      return {id,name,hue:color(visual[id],hue),level:Math.round(clamp(cfgTrack.volume,90,0,100)),sounds};
+    });
+    const configured=channels.some(([id])=>Array.isArray(cfg[id]?.sounds)&&cfg[id].sounds.length);
+    const demo=!configured && cfg.mode!=='own';
+    if(demo) for(const track of tracks) {
+      track.sounds=examples[track.id].map(([key,name],i)=>({
+        url:'./loops/'+key+'.mp3',name,key,pattern:i===0?'loop8':'loop4'
+      }));
+    }
+    const enabled=cfg.mode!=='off' && tracks.some(t=>t.sounds.length);
+    const bpm=demo?150:clamp(cfg.bpm,150,50,250);
+    const key=demo?'F Minor':String(cfg.key||'').trim();
+    return {enabled, demo, tracks, appearance, bpm, key, duration:8*4*60/bpm,
+      title:String(pack.title||'Sample Pack').trim(),purchase: storeLink(pack.purchase_url)};
+  }
+  function catalog(items) {
+    const used=new Set();
+    return (Array.isArray(items)?items:[]).filter(p=>p && p.published!==false).map(pack=>{
+      const key=slug(pack.sampler?.slug || pack.title);
+      let id=key, n=1;
+      while(used.has(id)) id=key+'-'+(++n);
+      used.add(id);
+      return {id,pack, ...optionsFor(pack)};
+    });
+  }
+  window.BCRDropCatalog={catalog,storeLink};
+})();

@@ -330,7 +330,8 @@ collections:
       - name: purchase_url
         label: Purchase URL
         widget: string
-        required: true
+        required: false
+        hint: Pegá la URL completa de la tienda con https:// para activar GET THIS PACK en la ficha y en el sampler.
       - name: button_text
         label: Texto del botón
         widget: string
@@ -340,3 +341,464 @@ collections:
         widget: boolean
         required: true
         default: true
+      - name: sampler
+        label: Build Your Drop · Sampler
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+        - name: mode
+          label: Mostrar el sampler
+          widget: select
+          required: false
+          default: auto
+          options:
+          - label: Automático · demo si no hay audios propios
+            value: auto
+          - label: Solo mis sonidos
+            value: own
+          - label: Oculto
+            value: 'off'
+          hint: Al agregar tu primer archivo, tus sonidos reemplazan la demo completa. Los canales vacíos quedan inactivos. En Solo mis sonidos, un pack vacío
+            no muestra el botón.
+        - name: bpm
+          label: Tempo de los loops (BPM)
+          widget: number
+          required: false
+          min: 50
+          max: 250
+          step: 1
+          value_type: int
+          default: 150
+          hint: Exportá todos los loops con el mismo tempo, en 4/4. La demo usa 150 BPM.
+        - name: key
+          label: Tonalidad
+          widget: string
+          required: false
+          hint: Por ejemplo, F Minor. La demo usa F Minor.
+        - name: slug
+          label: Identificador fijo del enlace
+          widget: string
+          required: false
+          hint: Opcional. Ejemplo brostep-vol-1. Usá uno diferente por pack para conservar su enlace si le cambiás el título.
+        - name: appearance
+          label: Imagen y colores
+          widget: object
+          required: false
+          collapsed: true
+          fields:
+          - name: image
+            label: Imagen del sampler
+            widget: image
+            required: false
+            hint: Subí una imagen horizontal o elegí una de la galería. Si la quitás vuelve el parlante original. La portada del pack se conserva.
+          - name: fit
+            label: Ajuste de la imagen
+            widget: select
+            required: false
+            default: cover
+            options:
+            - label: Rellenar el espacio
+              value: cover
+            - label: Mostrar la imagen completa
+              value: contain
+            hint: Usá la segunda opción para una portada cuadrada o un logo.
+          - name: zoom
+            label: Tamaño de la imagen (%)
+            widget: number
+            required: false
+            value_type: int
+            default: 100
+            min: 50
+            max: 200
+            step: 1
+            hint: Usá 100 para el tamaño normal y 150 para acercar la imagen.
+          - name: x
+            label: Posición horizontal (%)
+            widget: number
+            required: false
+            value_type: int
+            default: 50
+            min: 0
+            max: 100
+            step: 1
+            hint: 0 enfoca la izquierda, 50 el centro y 100 la derecha. Si no hay recorte, aumentá el tamaño para mover el encuadre.
+          - name: y
+            label: Posición vertical (%)
+            widget: number
+            required: false
+            value_type: int
+            default: 50
+            min: 0
+            max: 100
+            step: 1
+            hint: 0 enfoca la parte superior, 50 el centro y 100 la parte inferior.
+          - name: darkness
+            label: Oscuridad de la imagen (%)
+            widget: number
+            required: false
+            value_type: int
+            default: 0
+            min: 0
+            max: 100
+            step: 1
+            hint: Subí el valor si el título cuesta leerlo. Con 0 se conserva el brillo y con 100 la imagen queda oscura por completo.
+          - name: titleColor
+            label: Color del título · Build Your
+            widget: color
+            required: false
+            enableAlpha: false
+            allowInput: true
+            default: '#fafbfc'
+          - name: dropColor
+            label: Color del título · Drop
+            widget: color
+            required: false
+            enableAlpha: false
+            allowInput: true
+            default: '#55f5d0'
+          - name: drums
+            label: Color de Drums
+            widget: color
+            required: false
+            enableAlpha: false
+            allowInput: true
+            default: '#54f3c7'
+          - name: basses
+            label: Color de Basses
+            widget: color
+            required: false
+            enableAlpha: false
+            allowInput: true
+            default: '#b196ff'
+          - name: synths
+            label: Color de Synths
+            widget: color
+            required: false
+            enableAlpha: false
+            allowInput: true
+            default: '#66bafa'
+          - name: vocals
+            label: Color de Vocals
+            widget: color
+            required: false
+            enableAlpha: false
+            allowInput: true
+            default: '#ffa873'
+          - name: fx
+            label: Color de FX
+            widget: color
+            required: false
+            enableAlpha: false
+            allowInput: true
+            default: '#f984bc'
+        - name: drums
+          label: Drums · Baterías
+          widget: object
+          required: false
+          collapsed: true
+          fields:
+          - name: volume
+            label: Volumen inicial (%)
+            widget: number
+            required: false
+            default: 90
+            min: 0
+            max: 100
+            step: 1
+            value_type: int
+          - name: sounds
+            label: Sonidos
+            widget: list
+            required: false
+            collapsed: true
+            summary: '{{fields.name}}'
+            hint: Agregá y reordená los sonidos. El primer sonido publicado queda seleccionado al abrir el sampler.
+            fields:
+            - name: name
+              label: Nombre en el selector
+              widget: string
+            - name: file
+              label: Audio para el sampler
+              widget: file
+              hint: MP3 o WAV corto. Usá recortes para la web. Los audios publicados son públicos.
+            - name: pattern
+              label: Reproducción
+              widget: select
+              required: false
+              default: loop8
+              options:
+              - label: Loop de 1 compás
+                value: loop1
+              - label: Loop de 2 compases
+                value: loop2
+              - label: Loop de 4 compases
+                value: loop4
+              - label: Loop de 8 compases
+                value: loop8
+              - label: Golpe cada pulso
+                value: hit1
+              - label: Golpe cada 2 pulsos
+                value: hit2
+              - label: Golpe cada compás
+                value: hit4
+              - label: Golpe cada 2 compases
+                value: hit8
+              - label: Golpe cada 4 compases
+                value: hit16
+              - label: Una vez por vuelta de 8 compases
+                value: once
+              hint: Seleccioná la duración exacta del loop o la frecuencia de un golpe suelto.
+            - name: published
+              label: Disponible en el selector
+              widget: boolean
+              required: false
+              default: true
+        - name: basses
+          label: Basses · Bajos
+          widget: object
+          required: false
+          collapsed: true
+          fields:
+          - name: volume
+            label: Volumen inicial (%)
+            widget: number
+            required: false
+            default: 90
+            min: 0
+            max: 100
+            step: 1
+            value_type: int
+          - name: sounds
+            label: Sonidos
+            widget: list
+            required: false
+            collapsed: true
+            summary: '{{fields.name}}'
+            hint: Agregá y reordená los sonidos. El primer sonido publicado queda seleccionado al abrir el sampler.
+            fields:
+            - name: name
+              label: Nombre en el selector
+              widget: string
+            - name: file
+              label: Audio para el sampler
+              widget: file
+              hint: MP3 o WAV corto. Usá recortes para la web. Los audios publicados son públicos.
+            - name: pattern
+              label: Reproducción
+              widget: select
+              required: false
+              default: loop8
+              options:
+              - label: Loop de 1 compás
+                value: loop1
+              - label: Loop de 2 compases
+                value: loop2
+              - label: Loop de 4 compases
+                value: loop4
+              - label: Loop de 8 compases
+                value: loop8
+              - label: Golpe cada pulso
+                value: hit1
+              - label: Golpe cada 2 pulsos
+                value: hit2
+              - label: Golpe cada compás
+                value: hit4
+              - label: Golpe cada 2 compases
+                value: hit8
+              - label: Golpe cada 4 compases
+                value: hit16
+              - label: Una vez por vuelta de 8 compases
+                value: once
+              hint: Seleccioná la duración exacta del loop o la frecuencia de un golpe suelto.
+            - name: published
+              label: Disponible en el selector
+              widget: boolean
+              required: false
+              default: true
+        - name: synths
+          label: Synths · Sintetizadores
+          widget: object
+          required: false
+          collapsed: true
+          fields:
+          - name: volume
+            label: Volumen inicial (%)
+            widget: number
+            required: false
+            default: 90
+            min: 0
+            max: 100
+            step: 1
+            value_type: int
+          - name: sounds
+            label: Sonidos
+            widget: list
+            required: false
+            collapsed: true
+            summary: '{{fields.name}}'
+            hint: Agregá y reordená los sonidos. El primer sonido publicado queda seleccionado al abrir el sampler.
+            fields:
+            - name: name
+              label: Nombre en el selector
+              widget: string
+            - name: file
+              label: Audio para el sampler
+              widget: file
+              hint: MP3 o WAV corto. Usá recortes para la web. Los audios publicados son públicos.
+            - name: pattern
+              label: Reproducción
+              widget: select
+              required: false
+              default: loop8
+              options:
+              - label: Loop de 1 compás
+                value: loop1
+              - label: Loop de 2 compases
+                value: loop2
+              - label: Loop de 4 compases
+                value: loop4
+              - label: Loop de 8 compases
+                value: loop8
+              - label: Golpe cada pulso
+                value: hit1
+              - label: Golpe cada 2 pulsos
+                value: hit2
+              - label: Golpe cada compás
+                value: hit4
+              - label: Golpe cada 2 compases
+                value: hit8
+              - label: Golpe cada 4 compases
+                value: hit16
+              - label: Una vez por vuelta de 8 compases
+                value: once
+              hint: Seleccioná la duración exacta del loop o la frecuencia de un golpe suelto.
+            - name: published
+              label: Disponible en el selector
+              widget: boolean
+              required: false
+              default: true
+        - name: vocals
+          label: Vocals · Voces
+          widget: object
+          required: false
+          collapsed: true
+          fields:
+          - name: volume
+            label: Volumen inicial (%)
+            widget: number
+            required: false
+            default: 90
+            min: 0
+            max: 100
+            step: 1
+            value_type: int
+          - name: sounds
+            label: Sonidos
+            widget: list
+            required: false
+            collapsed: true
+            summary: '{{fields.name}}'
+            hint: Agregá y reordená los sonidos. El primer sonido publicado queda seleccionado al abrir el sampler.
+            fields:
+            - name: name
+              label: Nombre en el selector
+              widget: string
+            - name: file
+              label: Audio para el sampler
+              widget: file
+              hint: MP3 o WAV corto. Usá recortes para la web. Los audios publicados son públicos.
+            - name: pattern
+              label: Reproducción
+              widget: select
+              required: false
+              default: loop8
+              options:
+              - label: Loop de 1 compás
+                value: loop1
+              - label: Loop de 2 compases
+                value: loop2
+              - label: Loop de 4 compases
+                value: loop4
+              - label: Loop de 8 compases
+                value: loop8
+              - label: Golpe cada pulso
+                value: hit1
+              - label: Golpe cada 2 pulsos
+                value: hit2
+              - label: Golpe cada compás
+                value: hit4
+              - label: Golpe cada 2 compases
+                value: hit8
+              - label: Golpe cada 4 compases
+                value: hit16
+              - label: Una vez por vuelta de 8 compases
+                value: once
+              hint: Seleccioná la duración exacta del loop o la frecuencia de un golpe suelto.
+            - name: published
+              label: Disponible en el selector
+              widget: boolean
+              required: false
+              default: true
+        - name: fx
+          label: FX · Efectos
+          widget: object
+          required: false
+          collapsed: true
+          fields:
+          - name: volume
+            label: Volumen inicial (%)
+            widget: number
+            required: false
+            default: 90
+            min: 0
+            max: 100
+            step: 1
+            value_type: int
+          - name: sounds
+            label: Sonidos
+            widget: list
+            required: false
+            collapsed: true
+            summary: '{{fields.name}}'
+            hint: Agregá y reordená los sonidos. El primer sonido publicado queda seleccionado al abrir el sampler.
+            fields:
+            - name: name
+              label: Nombre en el selector
+              widget: string
+            - name: file
+              label: Audio para el sampler
+              widget: file
+              hint: MP3 o WAV corto. Usá recortes para la web. Los audios publicados son públicos.
+            - name: pattern
+              label: Reproducción
+              widget: select
+              required: false
+              default: loop8
+              options:
+              - label: Loop de 1 compás
+                value: loop1
+              - label: Loop de 2 compases
+                value: loop2
+              - label: Loop de 4 compases
+                value: loop4
+              - label: Loop de 8 compases
+                value: loop8
+              - label: Golpe cada pulso
+                value: hit1
+              - label: Golpe cada 2 pulsos
+                value: hit2
+              - label: Golpe cada compás
+                value: hit4
+              - label: Golpe cada 2 compases
+                value: hit8
+              - label: Golpe cada 4 compases
+                value: hit16
+              - label: Una vez por vuelta de 8 compases
+                value: once
+              hint: Seleccioná la duración exacta del loop o la frecuencia de un golpe suelto.
+            - name: published
+              label: Disponible en el selector
+              widget: boolean
+              required: false
+              default: true
