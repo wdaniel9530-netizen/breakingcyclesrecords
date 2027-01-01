@@ -3,6 +3,11 @@
     {
       "audio_format": "WAV",
       "license": "Royaltie free",
+      "sampler": {
+        "appearance": {
+          "image": "/assets/uploads/e8ccb7f3-66e9-4f17-ade5-7cdd0bee35bb.jpeg"
+        }
+      },
       "preview": "/assets/uploads/brostep-11bpm.mp3",
       "price": "$400",
       "published": true,
