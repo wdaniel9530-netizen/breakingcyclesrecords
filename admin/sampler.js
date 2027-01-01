@@ -8,6 +8,26 @@
   }
   window.addEventListener('hashchange',selectForm);
   selectForm();
+  // Share the exact public URL parser with the purchase field, including on mobile.
+  const stringWidget = CMS?.getWidget?.('string');
+  if (h && BCRDropCatalog?.storeLink && stringWidget?.control?.prototype?.render) {
+    class ShopString extends stringWidget.control {
+      render() {
+        const input = super.render();
+        if (this.props.field?.get('name') !== 'purchase_url') return input;
+        const href = BCRDropCatalog.storeLink(this.props.value);
+        const note = href
+          ? h('a',{href,target:'_blank',rel:'noopener noreferrer'},'Probar enlace de compra · '+href)
+          : String(this.props.value||'').trim()
+            ? 'Revisá el enlace. El botón no se mostrará con esta dirección.'
+            : 'Agregá un enlace para mostrar el botón de compra.';
+        return h('div',{},input,h('div',{role:'status',style:{
+          font:'500 13px/1.5 system-ui,sans-serif',padding:'7px 4px 0',
+          wordBreak:'break-word',color:href?'#075c53':'#803908'}},note));
+      }
+    }
+    CMS.registerWidget('string',ShopString,stringWidget.preview,stringWidget.schema);
+  }
   const object = CMS?.getWidget?.('object');
   const NativeObject = object?.control;
   if (!h || !NativeObject?.prototype?.controlFor || !NativeObject.prototype.render) return;
@@ -117,7 +137,11 @@
 
       compact ? null : h('div',{style:{display:'flex',alignItems:'start',gap:16,marginTop:16}},
         pack.artwork?h('img',{alt:'Portada',src:file(pack.artwork),style:{width:'25%',maxWidth:130,height:'auto',borderRadius:6}}):null,
-        h('div',{},h('strong',{},m.title),h('div',{style:{whiteSpace:'pre-line'}},pack.description),h('strong',{},pack.price)))
+        h('div',{},h('strong',{},m.title),h('div',{style:{whiteSpace:'pre-line'}},pack.description),h('strong',{},pack.price))),
+      !compact && m.purchase ? h('a',{href:m.purchase,target:'_blank',rel:'noopener noreferrer',style:{
+        display:'block',marginTop:14,padding:'13px 12px',fontWeight:800,textTransform:'uppercase',
+        textAlign:'center',letterSpacing:1,textDecoration:'none',background:'#53f5d4',color:'#050809'
+      }},m.buyLabel) : null
     );
   }
   function PackPreview({entry,getAsset}) {

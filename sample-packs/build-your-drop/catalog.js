@@ -24,13 +24,20 @@
     raw == null || raw === '' || !Number.isFinite(+raw) ? defaultValue : Math.max(min,Math.min(max,+raw));
   function storeLink(value) {
     const raw=String(value||'').trim();
-    if(!/^https?:\/\//i.test(raw)) return null;
+    if(!raw || /[\\\u0000-\u001f\u007f]/.test(raw))return null;
+    // A pasted domain is a store, never a relative path on the record label's site.
+    const complete=/^https?:\/\//i.test(raw);
+    const host=raw.replace(/^https?:\/\//i,'').split(/[/?#]/,1)[0];
+    if(!host || /[@\s]/.test(host))return null;
+    if(!complete && !/^[^:]+\.[^:]+(?::\d+)?$/.test(host))return null;
     try {
-      const u=new URL(raw);
-      if(!u.hostname || u.username || u.password )return null;
+      const u=new URL(complete ? raw : 'https://'+raw);
+      if(!['https:','http:'].includes(u.protocol) || !u.hostname || u.username || u.password)return null;
+      if(!complete && u.hostname.split('.').some(label=>!label || /^-|-$/.test(label)))return null;
       return u.href;
     } catch { return null; }
   }
+  const buyLabel = value => String(value||'').replace(/[↗➚➜➝→⟶⇗⬈\uFE0F]+/gu,'').trim() || 'Get this pack';
   function fileURL(value) {
     const raw=String(value||'').trim();
     if(!raw || !/^(?:\/(?!\/)|https?:\/\/|assets\/)/i.test(raw))return null;
@@ -85,7 +92,8 @@
     const bpm=automatic?150:clamp(cfg.bpm,150,50,250);
     const key=automatic?'F Minor':String(cfg.key||'').trim();
     return {enabled, demo, tracks, appearance, bpm, key, duration:8*4*60/bpm,
-      title:String(pack.title||'Sample Pack').trim(),purchase: storeLink(pack.purchase_url)};
+      title:String(pack.title||'Sample Pack').trim(),purchase: storeLink(pack.purchase_url),
+      buyLabel:buyLabel(pack.button_text)};
   }
   function catalog(items) {
     const used=new Set();

@@ -58,7 +58,7 @@
   const buy=$('#buy'), details=$('#about-pack');
   if(purchase){
     buy.hidden=false;buy.href=purchase;
-    buy.textContent=String(config.pack.button_text||'').replace(/[↗➚➜➝→⟶⇗⬈\uFE0F]+/gu,'').trim()||'Get this pack';
+    buy.textContent=config.buyLabel||'Get this pack';
     buy.onclick=()=>{if(playing||starting)pause()};
   }else if(preview){
     $('#demo-buy').hidden=false;

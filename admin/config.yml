@@ -294,6 +294,16 @@ collections:
         label: Título
         widget: string
         required: true
+      - name: purchase_url
+        label: Enlace de compra (Purchase URL)
+        widget: string
+        required: false
+        hint: Pegá el enlace del producto. Si escribís solo el dominio, se agrega https:// al abrirlo.
+      - name: button_text
+        label: Texto del botón de compra
+        widget: string
+        required: false
+        hint: Dejalo vacío para mostrar Get this pack.
       - name: sampler
         label: Sampler · Build Your Drop
         widget: object
@@ -800,15 +810,6 @@ collections:
       - name: preview
         label: Archivo de audio preview
         widget: file
-        required: false
-      - name: purchase_url
-        label: Purchase URL
-        widget: string
-        required: false
-        hint: Pegá la URL completa de la tienda con https:// para activar GET THIS PACK en la ficha y en el sampler.
-      - name: button_text
-        label: Texto del botón
-        widget: string
         required: false
       - name: published
         label: Publicado

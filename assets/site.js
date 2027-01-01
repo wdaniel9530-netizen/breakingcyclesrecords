@@ -69,6 +69,15 @@ function style(el,s){if(!el||!s)return;for(const [k,v] of Object.entries({a:s.ac
       copy.append(alternate);
     }
     if (pack.price) copy.append(el('strong', pack.price));
+    // The purchase link works independently of the sampler's visibility.
+    const purchase = mixer ? mixer.purchase : (/^https?:\/\//i.test(pack.purchase_url||'') && link(pack.purchase_url));
+    if (purchase) {
+      const button = el('a', mixer?.buyLabel || 'Get this pack', 'pack-buy');
+      button.href = purchase;
+      button.target = '_blank';
+      button.rel = 'noopener noreferrer';
+      copy.append(button);
+    }
     if (mixer?.enabled) {
       card.id = 'pack-' + mixer.id;
       const launch = el('a', '', 'open-sampler');
@@ -80,15 +89,6 @@ function style(el,s){if(!el||!s)return;for(const [k,v] of Object.entries({a:s.ac
         grid.querySelectorAll('details[open]').forEach(panel => panel.open = false);
       });
       copy.append(launch);
-    }
-    const purchase = mixer ? mixer.purchase : link(pack.purchase_url);
-    if (purchase) {
-      const label = String(pack.button_text || '').replace(/[↗➚➜➝→⟶⇗⬈\uFE0F]+/gu, '').trim();
-      const button = el('a', label || 'GET THIS PACK', 'pack-buy');
-      button.href = purchase;
-      button.target = '_blank';
-      button.rel = 'noopener noreferrer';
-      copy.append(button);
     }
     card.append(copy);
     return card;
