@@ -123,6 +123,61 @@ footer div{display:flex;gap:24px;color:white}
 body{min-height:100vh;display:flex;flex-direction:column}main{flex:1}nav a{color:var(--text)!important}nav a[aria-current=page]{color:var(--a)!important}nav a:after{transform:scaleX(0)!important}nav a[aria-current=page]:after{transform:scaleX(1)!important}.demo{background:var(--button,var(--a))}main h2,main h3,main strong,.stage p{color:var(--title,var(--text))}main .grid p,main .artist-copy p{color:var(--text)}.profile{border-color:var(--border)}footer{border-color:var(--border)}.editable-description{white-space:pre-line;line-height:1.6;margin:0 0 18px;overflow-wrap:anywhere}.editable-description:empty{display:none}nav{gap:clamp(10px,2vw,35px)} .packs{padding-block:35px 60px}.pack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px}.pack{border:1px solid #ffffff25;border-radius:8px;overflow:hidden;background:#ffffff08}.pack img{width:100%;aspect-ratio:1;object-fit:cover}.pack-copy{padding:20px;display:grid;gap:14px}.pack-copy p{white-space:pre-line}.pack-buy{display:block;text-align:center;padding:13px;background:var(--a);color:#050809;border-radius:5px;font-weight:bold}.pack audio{width:100%}@media(max-width:700px){.bar{height:auto;min-height:62px;flex-wrap:wrap;gap:8px;padding-block:10px}nav{flex-wrap:wrap;gap:12px}nav a{min-height:28px}}</style>
 <style>
 .arsenal-hero{padding:clamp(20px,5vw,75px) 0 42px;background:radial-gradient(ellipse at 85% 20%,#53f5d414,transparent 60%)}.pack-kicker{font:11px/1.5 monospace;letter-spacing:.18em;color:var(--a);text-transform:uppercase}.arsenal-hero h1{font-size:clamp(58px,11vw,145px);line-height:.84;letter-spacing:-.075em;margin:22px 0;font-weight:900}.arsenal-hero h1 span{color:var(--a)}.arsenal-hero p{color:#a2aaaa;line-height:1.65}.pack-grid{display:grid;grid-template-columns:1fr;gap:28px}.pack{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid #34413e;border-radius:0;background:#111617;align-items:center}.pack img{display:block;object-fit:contain;background:#080d0e}.pack-copy{padding:clamp(22px,4vw,60px);gap:16px;min-width:0;overflow-wrap:anywhere}.pack-copy h3{font-size:clamp(30px,4vw,58px);letter-spacing:-.055em;line-height:1;margin:0}.pack-copy p{color:#a2aaaa;line-height:1.65}.pack-copy strong{font-size:30px}.pack-specs{display:flex;flex-wrap:wrap;gap:20px;border-block:1px solid #34413e;padding:16px 0}.pack-specs div{flex:1;min-width:75px}.pack-specs b{display:block;font-size:19px;color:var(--text)}.pack-specs small{font:10px monospace;color:#9daaaa;letter-spacing:.06em}.pack-buy{border-radius:0;padding:18px;letter-spacing:.1em;text-transform:uppercase}.pack-buy:hover{background:#fff;color:#050809}.pack iframe{height:166px}.pack-empty{padding:35px;border:1px solid #34413e;color:#a2aaaa}.pack audio{max-width:100%}@media(max-width:760px){.pack{grid-template-columns:1fr}.arsenal-hero h1{font-size:clamp(52px,13vw,95px)}}
+
+/* Sound Arsenal audio controls */
+.pack-preview {
+  --pp-color:var(--a,#53f5d4);
+  --pp-pct:0%;
+  --pp-rest:#607974;
+  min-width:0;
+  padding-block:4px 2px;
+  color:#e6f0ee;
+}
+.pp-info, .pp-controls {display:flex;align-items:center;min-width:0}
+.pp-info {justify-content:space-between;gap:6px;margin-bottom:9px;flex-wrap:wrap}
+.pp-label {font:600 10.5px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#aec1be}
+.pp-clock {font:500 12px/1.4 ui-monospace,'SFMono-Regular',Consolas,monospace;font-variant-numeric:tabular-nums;color:#afbfbe;white-space:nowrap}
+.pp-now {color:var(--pp-color)}
+.pp-slash {color:#718782}
+.pp-controls {gap:clamp(9px,1.3vw,18px);margin-right:-9px}
+.pp-controls button {appearance:none;-webkit-appearance:none;width:44px;height:44px;flex:0 0 44px;border:0;padding:0;display:grid;place-items:center;background:transparent;color:inherit;border-radius:50%;cursor:pointer;touch-action:manipulation;transition:background .15s ease,color .15s ease,transform .15s ease}
+.pp-controls svg {display:block;width:21px;height:21px;pointer-events:none}
+.pp-controls .pp-play {background:var(--pp-color);color:#061915}
+.pp-controls .pp-mute {color:#bbc9c7}
+.pp-controls .pp-mute[aria-pressed="true"] {color:var(--pp-color)}
+.pp-controls button:active {transform:scale(.95)}
+.pp-controls button:focus-visible,.pp-track:focus-within {outline:2px solid var(--pp-color);outline-offset:3px}
+.pp-controls button:disabled {cursor:default;opacity:.5}
+.pp-play .pp-stop,.pp-play.is-playing .pp-start,.pp-mute .pp-quiet,.pp-mute[aria-pressed="true"] .pp-loud {display:none}
+.pp-play.is-playing .pp-stop,.pp-mute[aria-pressed="true"] .pp-quiet {display:block}
+.pp-track {min-width:0;flex:1;position:relative;height:48px;border-radius:3px;isolation:isolate}
+.pp-shape,.pp-track input {position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0}
+.pp-track input {opacity:0;z-index:2;cursor:pointer;touch-action:pan-y;-webkit-appearance:none;appearance:none;border:0}
+.pp-track input:disabled {cursor:default}
+.pp-track input::-webkit-slider-thumb {appearance:none;-webkit-appearance:none;width:2px;height:48px}
+.pp-track input::-moz-range-thumb {width:2px;height:48px;border:0}
+.pp-rail {height:3px;position:absolute;top:calc(50% - 1.5px);width:100%;border-radius:2px;background:linear-gradient(to right,var(--pp-color) var(--pp-pct),var(--pp-rest) var(--pp-pct))}
+.pp-track canvas {display:block;width:100%;height:100%}
+.pp-track.has-wave .pp-rail {display:none}
+.pp-cursor {position:absolute;left:clamp(0px,var(--pp-pct),100% - 2px);top:50%;transform:translateY(-50%);width:2px;height:12px;border-radius:2px;background:var(--pp-color);pointer-events:none}
+.pp-track.has-wave .pp-cursor {height:92%;background:#dcfff7;width:1.5px}
+.pp-track.at-start .pp-cursor {visibility:hidden}
+.pp-message {display:block;color:#f5cfb8;font:13px/1.4 Arial,sans-serif;padding-top:8px}
+.pp-message:empty {display:none}
+.pp-alternate summary {cursor:pointer;color:#b3c8c4;font-size:13px;padding-block:6px}
+.pp-alternate iframe {margin-top:10px}
+.pack-copy {grid-template-columns:minmax(0,1fr)}
+.pack-buy {font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.4;font-weight:800;min-height:52px;display:grid;place-items:center}
+@media(hover:hover) {
+ .pp-controls .pp-play:not(:disabled):hover {background:#acffec}
+ .pp-controls .pp-mute:not(:disabled):hover {color:var(--pp-color)}
+}
+@media(max-width:375px) {
+ .pp-label {font-size:10px;letter-spacing:.11em}
+ .pp-clock {font-size:11px}
+ .pp-controls {gap:8px}
+}
+@media(prefers-reduced-motion:reduce) {.pp-controls button {transition:none}}
 </style></head>
 <body data-page="samplepacks" id="inicio">
 <header>
@@ -133,5 +188,33 @@ body{min-height:100vh;display:flex;flex-direction:column}main{flex:1}nav a{color
 </header>
 <main><section class="wrap packs"><div class="arsenal-hero"><div class="pack-kicker">BCR® — PRODUCER RESOURCES</div><h1>SOUND<br>ARSENAL<span>.</span></h1><p>Exceptional sounds. Unlimited destruction.<br>Made by producers, for producers.</p></div><div class="pack-grid" id="pack-grid"></div></section></main>
 <footer>© Breaking Cycles Records<div><a href="https://instagram.com/breakingcyclesrecsofficial">Instagram</a><a href="mailto:breakingcyclesrecords@gmail.com">Contact</a></div></footer>
-<script defer="True" src="/assets/site.js"></script></body>
+<template id="pack-preview">
+  <div class="pack-preview" role="group">
+    <div class="pp-info">
+      <span class="pp-label">Audio preview</span>
+      <span class="pp-clock" aria-hidden="true"><span class="pp-now">0:00</span><span class="pp-slash"> / </span><span class="pp-total">–:––</span></span>
+    </div>
+    <div class="pp-controls">
+      <button class="pp-play" type="button" aria-label="Play preview">
+        <svg class="pp-start" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 4.9a1 1 0 0 1 1.51-.86l11.6 7.1a1 1 0 0 1 0 1.72l-11.6 7.1A1 1 0 0 1 7 19.1z"/></svg>
+        <svg class="pp-stop" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="5.5" y="4.5" width="4.6" height="15" rx="1"/><rect x="13.9" y="4.5" width="4.6" height="15" rx="1"/></svg>
+      </button>
+      <div class="pp-track">
+        <div class="pp-shape" aria-hidden="true"><div class="pp-rail"></div><canvas></canvas></div>
+        <span class="pp-cursor" aria-hidden="true"></span>
+        <input type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek in preview" disabled>
+      </div>
+      <button class="pp-mute" type="button" aria-label="Mute preview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9h4l5-4v14l-5-4H3z"/>
+          <path class="pp-loud" d="M15.5 8.5a5 5 0 0 1 0 7M18.6 5.5a9 9 0 0 1 0 13"/>
+          <path class="pp-quiet" d="M16 9l6 6m0-6-6 6"/>
+        </svg>
+      </button>
+    </div>
+    <span class="pp-message" role="status"></span>
+  </div>
+</template>
+<script defer src="/sample-packs/player.js"></script>
+<script defer src="/assets/site.js"></script></body>
 </html>
