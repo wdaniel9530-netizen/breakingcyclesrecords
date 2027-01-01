@@ -299,6 +299,22 @@ collections:
         label: Descripción
         widget: text
         required: true
+      - name: collection
+        label: Colección / serie
+        widget: string
+        required: false
+      - name: sample_count
+        label: Cantidad de samples
+        widget: string
+        required: false
+      - name: audio_format
+        label: Formato de audio
+        widget: string
+        required: false
+      - name: license
+        label: Licencia
+        widget: string
+        required: false
       - name: price
         label: Precio
         widget: string
