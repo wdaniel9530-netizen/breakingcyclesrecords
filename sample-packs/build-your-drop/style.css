@@ -29,9 +29,8 @@ svg{width:21px;height:21px;display:block;flex:none;fill:none;stroke:currentColor
 .top{border-bottom:1px solid #212324;position:relative;z-index:2;background:#080a0b}
 .top-line,.identity,.help,.tip,.after,.keys,.meta,.meta span,.kicker,.volume,.transport,.actions,.time,.guide-title{display:flex;align-items:center}
 .top-line{height:72px}
-.identity{font:var(--display);font-size:1.35rem;line-height:.95;text-transform:uppercase;gap:9px;white-space:nowrap;letter-spacing:-.025em;user-select:none}
-.identity img{width:43px;height:auto}
-.identity span{display:block;text-align:center;letter-spacing:.51em;font:700 .65rem/1 Inter,sans-serif;margin-top:5px;padding-left:.46em}
+.identity{height:clamp(46px,80%,56px);flex:none;user-select:none}
+.identity img{display:block;height:100%;width:auto;max-width:38vw;object-fit:contain}
 .section-name{margin-left:24px;padding:5px 0 5px 24px;border-left:1px solid #383e40;text-transform:uppercase;font:400 .8075rem/1.3 var(--mono);letter-spacing:.13em;color:#b5bec1}
 .tip,.keys{font-size:.875rem;color:#abb1b7;gap:9px}
 .top-line .tip{margin-left:auto;font-size:.8125rem}
@@ -156,7 +155,7 @@ dialog .primary{width:100%}
 @media(max-width:760px){
   :root{--pad:14px;--name:114px;--on:45px;--wrap:94vw;--gap:10px;--solo:36px;--row:72px;--ruler:37px}
   .action{height:42px;padding:0;width:42px}.action span{display:none}
-  .transport{padding-block:13px}.top-line{height:62px}.identity{font-size:1.25rem}.identity img{width:38px}
+  .transport{padding-block:13px}.top-line{height:62px}
   .hero{min-height:182px}.copy{padding-left:6px}
   .kicker{font-size:.8rem}.meta{font-size:.8rem;gap:13px}
   .meta span+span:before{margin-right:6px}
@@ -171,7 +170,6 @@ dialog .primary{width:100%}
 @media(max-width:570px){
   :root{--pad:12px;--gap:8px;--name:68px;--solo:32px;--on:40px;--row:clamp(63px,8.45svh,77px);--ruler:36px;--wrap:calc(100vw - 28px)}
   .top-line{padding:0 3px;height:60px}
-  .identity{font-size:1.125rem;gap:6px}.identity img{width:34px}.identity span{font-size:.58rem;margin-top:4px}
   .help{font-size:.8125rem;border:0;margin-right:-8px;width:auto;padding:0 8px;gap:6px}
   .section-name{display:none}
   .hero{min-height:clamp(193px,50vw,215px)}
@@ -248,7 +246,6 @@ dialog .primary{width:100%}
   --right:calc(var(--pad) + var(--on) + var(--level) + 2 * var(--gap));
 }
 .identity,.purchase{color:inherit;text-decoration:none}
-.identity{flex:none}
 .identity:not([href]){cursor:default}
 .help{margin-left:auto}
 .purchase{margin-left:16px;font:700 .85rem/1.2 Inter,Arial,sans-serif;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;height:41px;background:var(--mint);border-radius:26px;color:#06120f;padding-inline:22px;letter-spacing:.055em;text-align:center;white-space:nowrap;max-width:37vw;overflow:hidden;text-overflow:ellipsis}
@@ -334,9 +331,6 @@ dialog .primary{width:100%}
 }
 @media(max-width:570px){
   :root{--wrap:calc(100vw - 24px);--pad:12px;--row:87px;--gap:10px;--on:40px}
-  .identity{gap:4px;font-size:1.03rem}
-  .identity img{width:32px}
-  .identity span{font-size:.54rem}
   .help{width:39px;height:42px;padding:0}
   .help svg{width:20px;height:20px}
   .help span{display:none}
@@ -368,8 +362,6 @@ dialog .primary{width:100%}
 @media(max-width:374px){
   :root{--wrap:calc(100vw - 16px);--pad:9px;--gap:6px;--on:38px}
   .skip{display:none}
-  .identity{font-size:1rem}
-  .identity img{width:27px}
   .help{width:32px}
   .purchase{padding-inline:10px}
   .channel{grid-template-columns:73px minmax(0,1fr) 31px var(--on)}
