@@ -2,7 +2,34 @@ const get=async n=>{const r=await fetch('/content/'+n+'.json');if(!r.ok)throw Er
 const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
 const url=(v)=>{try{const u=new URL(v,location.origin);return ['http:','https:'].includes(u.protocol)?u.href:'#'}catch{return '#'}};
 function style(el,s){if(!el||!s)return;for(const [k,v] of Object.entries({a:s.accent,black:s.background,text:s.text,title:s.title,button:s.button,border:s.border}))el.style.setProperty('--'+k,v);el.style.backgroundColor=s.background;el.style.color=s.text;el.style.fontFamily=s.font;el.style.fontSize=s.size+'px';el.querySelectorAll('p').forEach(p=>{p.style.fontFamily=s.font;p.style.fontSize=s.size+'px'});}
-(async()=>{const page=document.body.dataset.page;const s=await get('settings');style(document.body,s[page]);style(document.querySelector('header'),s.header);style(document.querySelector('footer'),s.footer);if(page==='home'){const h=document.querySelector('.stage');h.querySelector('img').src=url(s.home.artwork);h.querySelector('p').textContent=s.home.headline;style(document.querySelector('#soundcloud'),s.soundcloud)}if(page==='home'||page==='soundcloud'){const cfg=s[page]||{};const section=document.querySelector('#soundcloud');const desc=document.querySelector('#editable-description');if(desc)desc.textContent=cfg.description||'';const title=document.querySelector('#player-title');if(title&&page==='soundcloud')title.textContent=cfg.player_title||'SoundCloud';try{const target=new URL(cfg.soundcloud_url||'https://soundcloud.com/breaking-cycles-ww');if(target.protocol!=='https:'||!['soundcloud.com','www.soundcloud.com','on.soundcloud.com','api.soundcloud.com'].includes(target.hostname))throw Error('Invalid SoundCloud URL');const frame=section.querySelector('iframe');const embed=new URL(frame.src);embed.searchParams.set('url',target.href);frame.src=embed.href;section.querySelector('.line a').href=target.href;}catch(e){console.warn(e)}}if(page==='releases'){const data=await get('releases');const g=document.querySelector('.grid');g.replaceChildren(...data.items.map(i=>{const a=node('a');a.href=url(i.link);const im=node('img');im.src=url(i.artwork);im.alt=i.title;a.append(im,node('strong',i.title),node('p',i.artist));return a}));style(g,s.releases)}if(page==='artists'){const data=await get('artists');const g=document.querySelector('.roster');g.replaceChildren(...data.items.map(i=>{const a=node('article','','profile'),im=node('img'),c=node('div','','artist-copy');im.src=url(i.artwork);im.alt=i.name;c.append(node('h3',i.name),node('p',i.bio));if(i.link){const l=node('a','Perfil');l.href=url(i.link);c.append(l)}a.append(im,c);return a}));style(g,s.artists)}})().catch(console.error);
+(async()=>{
+  const page=document.body.dataset.page;
+  const radioPage=page==='home'||page==='soundcloud';
+  let s;
+  try { s=await get('settings'); }
+  catch (error) {
+    if (!radioPage) throw error;
+    console.warn('Site settings unavailable',error);
+    s={};
+  }
+  const cfg=s[page] || {};
+  style(document.body,s[page]);
+  style(document.querySelector('header'),s.header);
+  style(document.querySelector('footer'),s.footer);
+  if(page==='home'){
+    const h=document.querySelector('.stage');
+    if(cfg.artwork)h.querySelector('img').src=url(cfg.artwork);
+    if(typeof cfg.headline==='string')h.querySelector('p').textContent=cfg.headline;
+  }
+  if(radioPage){
+    const section=document.querySelector('#soundcloud');
+    if(!section)return;
+    section.querySelector('#editable-description').textContent=cfg.description||'';
+    if(cfg.player_title)section.querySelector('#player-title').textContent=cfg.player_title;
+    if(window.BCRRadio)window.BCRRadio.mount(section,cfg,page);
+    return;
+  }
+  if(page==='releases'){const data=await get('releases');const g=document.querySelector('.grid');g.replaceChildren(...data.items.map(i=>{const a=node('a');a.href=url(i.link);const im=node('img');im.src=url(i.artwork);im.alt=i.title;a.append(im,node('strong',i.title),node('p',i.artist));return a}));style(g,s.releases)}if(page==='artists'){const data=await get('artists');const g=document.querySelector('.roster');g.replaceChildren(...data.items.map(i=>{const a=node('article','','profile'),im=node('img'),c=node('div','','artist-copy');im.src=url(i.artwork);im.alt=i.name;c.append(node('h3',i.name),node('p',i.bio));if(i.link){const l=node('a','Perfil');l.href=url(i.link);c.append(l)}a.append(im,c);return a}));style(g,s.artists)}})().catch(console.error);
 
 (()=>{const link=(v,sc=false)=>{try{if(!v)return null;const u=new URL(v,location.origin);return ['https:','http:'].includes(u.protocol)&&(!sc||(u.protocol==='https:'&&['soundcloud.com','www.soundcloud.com','api.soundcloud.com','on.soundcloud.com'].includes(u.hostname)))?u.href:null}catch{return null}};const el=(tag,t,cls)=>{const e=document.createElement(tag);if(t)e.textContent=t;if(cls)e.className=cls;return e};if(document.body.dataset.page!=='samplepacks'){const n=document.querySelector('nav');if(n&&!n.querySelector('[href="/sample-packs/"]')){const a=el('a','Sample Packs');a.href='/sample-packs/';n.append(a);const s=el('style','nav{gap:clamp(10px,2vw,35px)}@media(max-width:700px){.bar{height:auto;min-height:62px;flex-wrap:wrap;gap:8px;padding-block:10px}nav{flex-wrap:wrap;gap:12px}nav a{min-height:28px}}');document.head.append(s)}return}
   const grid = document.querySelector('#pack-grid');

@@ -98,6 +98,11 @@ collections:
       - label: Eslogan
         name: headline
         widget: string
+      - label: Título de la sección
+        name: player_title
+        widget: string
+        required: false
+        default: New release
       - label: Descripción
         name: description
         widget: text
@@ -105,7 +110,27 @@ collections:
       - label: Enlace de SoundCloud
         name: soundcloud_url
         widget: string
+        hint: Pegá el enlace público completo de una canción, playlist o perfil. La portada, los títulos y la lista se cargan desde SoundCloud.
         default: https://soundcloud.com/breaking-cycles-ww
+      - label: Lista de pistas al abrir
+        name: tracklist
+        widget: select
+        options:
+        - {label: Desplegada, value: open}
+        - {label: Plegada, value: closed}
+        required: false
+        default: closed
+        hint: Si lo dejás vacío, la lista empieza plegada en Inicio y desplegada en SoundCloud. Solo aparece si hay varias pistas.
+      - label: Personalizar la primera pista
+        name: featured
+        widget: object
+        collapsed: true
+        required: false
+        hint: Opcional. Dejá estos campos vacíos para usar los datos del enlace. Si cambiás de lanzamiento, revisá estos valores.
+        fields:
+        - {name: title, label: Título de la canción, widget: string, required: false}
+        - {name: artist, label: Artista, widget: string, required: false}
+        - {name: cover, label: Portada de la canción, widget: image, required: false}
     - name: releases
       label: Lanzamientos
       widget: object
@@ -202,9 +227,10 @@ collections:
         min: 12
         max: 30
         value_type: int
-      - label: Título de SoundCloud
+      - label: Título de la sección
         name: player_title
         widget: string
+        required: false
         default: SoundCloud
       - label: Descripción
         name: description
@@ -213,7 +239,27 @@ collections:
       - label: Enlace de SoundCloud
         name: soundcloud_url
         widget: string
+        hint: Pegá el enlace público completo de una canción, playlist o perfil. La portada, los títulos y la lista se cargan desde SoundCloud.
         default: https://soundcloud.com/breaking-cycles-ww
+      - label: Lista de pistas al abrir
+        name: tracklist
+        widget: select
+        options:
+        - {label: Desplegada, value: open}
+        - {label: Plegada, value: closed}
+        required: false
+        default: open
+        hint: Si lo dejás vacío, la lista empieza plegada en Inicio y desplegada en SoundCloud. Solo aparece si hay varias pistas.
+      - label: Personalizar la primera pista
+        name: featured
+        widget: object
+        collapsed: true
+        required: false
+        hint: Opcional. Dejá estos campos vacíos para usar los datos del enlace. Si cambiás de lanzamiento, revisá estos valores.
+        fields:
+        - {name: title, label: Título de la canción, widget: string, required: false}
+        - {name: artist, label: Artista, widget: string, required: false}
+        - {name: cover, label: Portada de la canción, widget: image, required: false}
     - name: header
       label: Encabezado
       widget: object
