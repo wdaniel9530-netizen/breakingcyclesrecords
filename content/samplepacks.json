@@ -1,13 +1,16 @@
 {
   "items": [
     {
-      "published": true,
-      "title": "Brostep pack ",
-      "artwork": "/assets/uploads/e8ccb7f3-66e9-4f17-ade5-7cdd0bee35bb.jpeg",
-      "description": "The best sound and amazing samples of the Dubstep and brostep world",
-      "price": "$400",
+      "audio_format": "WAV",
+      "license": "Royaltie free",
       "preview": "/assets/uploads/brostep-11bpm.mp3",
-      "purchase_url": "Www.pollitos.com"
+      "price": "$400",
+      "published": true,
+      "purchase_url": "Www.pollitos.com",
+      "artwork": "/assets/uploads/e8ccb7f3-66e9-4f17-ade5-7cdd0bee35bb.jpeg",
+      "title": "Brostep pack ",
+      "sample_count": "230",
+      "description": "The best sound and amazing samples of the Dubstep and brostep world"
     }
   ]
 }
