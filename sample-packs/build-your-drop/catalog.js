@@ -37,12 +37,6 @@
       return u.href;
     } catch { return null; }
   }
-  function paypalLink(value) {
-    try {
-      const u = new URL(String(value || '').trim());
-      return u.protocol === 'https:' && ['paypal.com','www.paypal.com','paypal.me','www.paypal.me'].includes(u.hostname) && !u.username && !u.password && !u.port ? u.href : null;
-    } catch { return null; }
-  }
   const buyLabel = value => String(value||'').replace(/[↗➚➜➝→⟶⇗⬈\uFE0F]+/gu,'').trim() || 'Get this pack';
   function fileURL(value) {
     const raw=String(value||'').trim();
@@ -108,9 +102,7 @@
       let id=key, n=1;
       while(used.has(id)) id=key+'-'+(++n);
       used.add(id);
-      const options = optionsFor(pack);
-      if (paypalLink(pack.paypal_url)) options.purchase = '/checkout/?pack=' + encodeURIComponent(id);
-      return {id,pack, ...options};
+      return {id,pack, ...optionsFor(pack)};
     });
   }
   window.BCRDropCatalog={catalog,storeLink};

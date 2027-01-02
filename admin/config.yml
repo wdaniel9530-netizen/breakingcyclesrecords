@@ -439,15 +439,6 @@ collections:
         label: Título
         widget: string
         required: true
-      - name: creator
-        label: Productor / vendedor
-        widget: string
-        required: false
-      - name: paypal_url
-        label: Enlace de pago PayPal del productor
-        widget: string
-        required: false
-        hint: Pegá el enlace HTTPS de pago comercial generado por el productor para este pack. Si está vacío se conserva el enlace de compra externo.
       - name: purchase_url
         label: Enlace de compra (Purchase URL)
         widget: string
