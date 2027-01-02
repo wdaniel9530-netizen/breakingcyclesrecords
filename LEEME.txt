@@ -1,0 +1,9 @@
+ACTUALIZACIÓN SIN GITHUB ACTIONS
+1. Descomprime el ZIP. Abre Preparar-update.html localmente en un navegador (preferiblemente PC).
+2. Descarga los dos archivos originales desde los enlaces de la herramienta. Si el repositorio es privado, usa GitHub y el botón Raw o Download raw file con tu sesión iniciada.
+3. Selecciona cada archivo y genera su reemplazo. No necesitas instalar nada.
+4. Sube config.yml a admin/ y catalog.js a sample-packs/build-your-drop/ reemplazando los originales. Sube checkout/index.html a checkout/. No subas la herramienta ni este LEEME.
+5. Espera el deploy de Netlify. Recarga la web y el panel sin caché. En Sample Packs y Sampler, configura Nombre del creador, Precio y Enlace comercial PayPal del creador. Publica.
+6. Prueba Get this pack. Si no hay enlace PayPal, se conserva el enlace de compra anterior.
+El productor debe proporcionar un enlace comercial válido de PayPal con el precio correcto. No hay verificación automática ni entrega automática del ZIP. No uses credenciales privadas.
+Si el instalador anterior está en GitHub, no es necesario ejecutarlo. Puedes eliminarlo para evitar confusiones.

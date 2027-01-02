@@ -1,0 +1,18 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Breaking Cycles — Actualización directa</title><style>body{font:16px system-ui;background:#10131a;color:#fff;max-width:680px;margin:40px auto;padding:20px}section{background:#202530;padding:20px;border-radius:12px;margin:16px 0}a{color:#72f5d0}button{padding:12px;background:#72f5d0;color:#111;border:0;border-radius:8px;font-weight:bold;margin-top:12px}input{max-width:100%}pre{white-space:pre-wrap}</style><h1>Breaking Cycles / PayPal</h1><p>Genera los archivos de reemplazo localmente, sin permisos especiales, sin GitHub Actions y sin enviar tus archivos a ningún servidor.</p><section><h2>1. Panel de administración</h2><p>Descarga el archivo original <a href="https://raw.githubusercontent.com/wdaniel9530-netizen/breakingcyclesrecords/main/admin/config.yml" target="_blank" rel="noopener">admin/config.yml</a> y selecciónalo aquí.</p><input id="cfg" type="file" accept=".yml,.yaml"><br><button id="bc">Generar config.yml</button></section><section><h2>2. Catálogo y sampler</h2><p>Descarga el archivo original <a href="https://raw.githubusercontent.com/wdaniel9530-netizen/breakingcyclesrecords/main/sample-packs/build-your-drop/catalog.js" target="_blank" rel="noopener">catalog.js</a> y selecciónalo aquí.</p><input id="cat" type="file" accept=".js"><br><button id="bj">Generar catalog.js</button></section><pre id="status" role="status"></pre><p>Sube los dos archivos generados a sus carpetas originales y checkout/index.html (incluido en el ZIP) a la carpeta checkout. No subas esta herramienta a tu web.</p><script>
+const $=id=>document.getElementById(id);
+function replaceOnce(s,old,next){if(s.split(old).length!==2)throw Error('La versión del archivo no coincide. No se modificó nada.');return s.replace(old,next)}
+function download(s,name){const u=URL.createObjectURL(new Blob([s],{type:'text/plain'}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),10000)}
+async function run(id,name,patch){try{const f=$(id).files[0];if(!f)throw Error('Selecciona el archivo original primero.');const s=(await f.text()).replace(/\r\n/g,'\n');const out=patch(s);download(out,name);$('status').textContent='Listo: '+name+' generado. Conserva el archivo original como respaldo.'}catch(e){$('status').textContent=e.message}}
+$('bc').onclick=()=>run('cfg','config.yml',s=>{if(!s.includes('file: content/samplepacks.json'))throw Error('No es el config.yml correcto.');if(s.includes('      - name: paypal_url\n'))return s;return replaceOnce(s,'      - name: purchase_url\n',`      - name: creator
+        label: Nombre del creador
+        widget: string
+        required: false
+      - name: paypal_url
+        label: Enlace comercial PayPal del creador
+        widget: string
+        required: false
+        hint: Enlace comercial del producto creado en la cuenta PayPal del artista. El precio debe coincidir con el del pack.
+      - name: purchase_url
+`)});
+$('bj').onclick=()=>run('cat','catalog.js',s=>{if(!s.includes('window.BCRDropCatalog'))throw Error('No es el catalog.js correcto.');const old='return {id,pack, ...optionsFor(pack)};';const next="return {id,pack, ...optionsFor(pack), ...(pack.paypal_url ? {purchase:'/checkout/?pack='+encodeURIComponent(id)} : {})};";return s.includes(next)?s:replaceOnce(s,old,next)});
+</script></html>
