@@ -52,12 +52,13 @@ collections:
         widget: string
         required: false
   - name: settings
-    label: Colores por sección
+    label: Inicio y colores por sección
     file: content/settings.json
     fields:
     - name: home
       label: Inicio
       widget: object
+      hint: Configurá las secciones de Inicio y su reproductor. Los ajustes de la pestaña SoundCloud son independientes.
       fields:
       - label: Fondo
         name: background
@@ -103,14 +104,15 @@ collections:
         widget: string
         required: false
         default: New release
-      - label: Descripción
+      - label: Descripción del sello
         name: description
         widget: text
         required: false
-      - label: Enlace de SoundCloud
+        hint: "Se muestra bajo el eslogan. Si queda vacío dice Independent brostep & dubstep label. Podés ocultarla en Mostrar u ocultar secciones."
+      - label: Canción destacada en Inicio · Enlace de SoundCloud
         name: soundcloud_url
         widget: string
-        hint: Pegá el enlace público completo de una canción, playlist o perfil. La portada, los títulos y la lista se cargan desde SoundCloud.
+        hint: Para elegir el lanzamiento pegá el enlace público de la canción. Si pegás un perfil o playlist se destaca la primera pista. Revisá también los datos personalizados y la iluminación de la primera pista.
         default: https://soundcloud.com/breaking-cycles-ww
       - label: Lista de pistas al abrir
         name: tracklist
@@ -131,6 +133,103 @@ collections:
         - {name: title, label: Título de la canción, widget: string, required: false}
         - {name: artist, label: Artista, widget: string, required: false}
         - {name: cover, label: Portada de la canción, widget: image, required: false}
+        - name: bass_map
+          label: Iluminación con los graves de la primera pista
+          widget: string
+          required: false
+          hint: Opcional. Seleccioná en tu dispositivo el mismo audio que pusiste en SoundCloud. Se guarda solo la intensidad de los graves. Al cambiar la canción, quitá el análisis anterior o elegí el nuevo audio.
+      - name: blocks
+        label: Mostrar u ocultar secciones
+        widget: object
+        required: false
+        collapsed: true
+        hint: Las opciones sin configurar se muestran cuando tienen contenido. Podés desactivar cada sección sin borrar sus datos.
+        fields:
+        - {name: hero, label: Logo y eslogan, widget: boolean, required: false, default: true}
+        - {name: glow, label: Iluminación al reproducir, widget: boolean, required: false, default: true}
+        - {name: description, label: Descripción del sello, widget: boolean, required: false, default: true}
+        - {name: release, label: New Release y reproductor de Inicio, widget: boolean, required: false, default: true}
+        - {name: persistent, label: Seguir escuchando al navegar, widget: boolean, required: false, default: true}
+        - {name: producers, label: Acceso a Build Your Drop, widget: boolean, required: false, default: true}
+        - {name: links, label: Accesos rápidos, widget: boolean, required: false, default: true}
+        - {name: week, label: Drop of the Week, widget: boolean, required: false, default: true}
+        - {name: calendar, label: Próximos lanzamientos con cuenta regresiva, widget: boolean, required: false, default: true}
+        - {name: artist, label: Artist of the Month, widget: boolean, required: false, default: true}
+      - name: producers
+        label: Build Your Drop en Inicio
+        widget: object
+        collapsed: true
+        required: false
+        fields:
+        - name: pack
+          label: Pack destacado
+          widget: string
+          required: false
+          hint: Escribí el título del pack o su identificador. Si queda vacío o el sampler no está disponible se usa el primer pack con sampler activo.
+        - {name: image, label: Imagen de fondo del banner, widget: image, required: false, hint: "Si lo dejás vacío se usa el altavoz. La imagen dentro del sampler se controla desde Sample Packs y Sampler."}
+        - {name: label, label: Antetítulo, widget: string, required: false, default: For producers}
+        - {name: title, label: Título, widget: string, required: false, default: Build your drop}
+        - {name: description, label: Descripción, widget: string, required: false, hint: "Vacío muestra la cantidad de capas y los BPM del pack."}
+        - {name: button, label: Texto del botón, widget: string, required: false, default: Try sampler}
+      - name: weekly
+        label: Drop of the Week
+        widget: object
+        collapsed: true
+        required: false
+        fields:
+        - name: link
+          label: Fijar una mezcla
+          widget: string
+          required: false
+          hint: "Si lo dejás vacío, cada lunes a medianoche en Costa Rica se genera una combinación del pack destacado. Para fijar tu mezcla abrí el sampler, pulsá Share mix y pegá el enlace acá. Borrá el enlace para reactivar la rotación."
+        - {name: title, label: Título, widget: string, required: false, default: Drop of the Week}
+        - {name: description, label: Descripción, widget: string, required: false}
+        - {name: button, label: Texto del botón, widget: string, required: false, default: Remix this drop}
+      - name: spotlight
+        label: Artist of the Month
+        widget: object
+        collapsed: true
+        required: false
+        fields:
+        - name: name
+          label: Fijar un artista
+          widget: string
+          required: false
+          hint: "Escribí el nombre tal como aparece en Artistas. Si queda vacío o no coincide, el artista cambia automáticamente cada mes según el orden del catálogo."
+        - {name: title, label: Encabezado, widget: string, required: false, default: Artist of the Month}
+        - {name: image, label: Foto para Inicio, widget: image, required: false}
+        - {name: bio, label: Texto breve para Inicio, widget: text, required: false}
+        - {name: link, label: Enlace opcional del botón, widget: string, required: false, hint: "Vacío abre la ficha del artista dentro de la web."}
+        - {name: button, label: Texto del botón, widget: string, required: false, default: Meet the artist}
+      - name: upcoming
+        label: Próximos lanzamientos
+        widget: object
+        collapsed: true
+        required: false
+        fields:
+        - {name: title, label: Encabezado, widget: string, required: false, default: Coming soon}
+        - name: items
+          label: Cuenta regresiva
+          label_singular: Lanzamiento
+          widget: list
+          required: false
+          collapsed: true
+          summary: "{{fields.title}}"
+          hint: Los lanzamientos aparecen en orden de fecha. Cuando llega la hora desaparecen de esta lista. El tema destacado se elige por separado.
+          fields:
+          - {name: title, label: Título, widget: string}
+          - {name: artist, label: Artista, widget: string, required: false}
+          - name: date
+            label: Fecha y hora de salida
+            widget: datetime
+            date_format: DD/MM/YYYY
+            time_format: HH:mm
+            format: "YYYY-MM-DDTHH:mm:ssZ"
+            picker_utc: false
+            hint: El selector usa la hora local de tu dispositivo. La web muestra la hora de Costa Rica.
+          - {name: cover, label: Portada, widget: image, required: false}
+          - {name: link, label: Enlace de preguardado, widget: string, required: false}
+      - {name: instagram, label: Enlace rápido a Instagram en Inicio, widget: string, required: false}
     - name: releases
       label: Lanzamientos
       widget: object

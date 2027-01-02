@@ -8,10 +8,11 @@
   <title>Build Your Drop · Breaking Cycles Records</title>
   <link rel="icon" type="image/svg+xml" href="./brand.svg?v=bcr4#emblem">
   <link rel="preload" href="./fonts/BarlowCondensed_700Bold_Italic.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=bcr4">
+  <link rel="stylesheet" href="./style.css?v=bcr6">
   <script defer src="./shapes.js"></script>
-  <script defer src="./catalog.js?v=store3"></script>
-  <script defer src="./drop.js?v=store3"></script>
+  <script defer src="./catalog.js?v=bcr6"></script>
+  <script defer src="./mixes.js?v=bcr6"></script>
+  <script defer src="./drop.js?v=bcr6"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -93,6 +94,13 @@
         </div>
       </div>
     </section>
+    <div class="share-bar" hidden>
+      <div><strong id="mix-title">Your mix</strong><span role="status" id="link-status">Share these sounds and levels with a link.</span></div>
+      <button id="share-mix" class="mix-button" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M6 10H4v11h16V10h-2"/></svg> Share mix
+      </button>
+      <input id="mix-url" type="text" readonly aria-label="Copy mix link" hidden>
+    </div>
     <div class="after">
       <div class="tip"><svg aria-hidden="true"><use href="#cursor"/></svg>Pick a sound in each row. Tap <kbd>S</kbd> to solo.</div>
       <div class="keys"><kbd>Space</kbd> Play / Pause <span></span> <kbd>1–5</kbd> Toggle layers</div>
@@ -106,6 +114,7 @@
       <li><svg aria-hidden="true"><use href="#play"/></svg><div><strong>Play or pause</strong><p>Tap a waveform to jump to any beat. Turn off repeat to play the drop once.</p></div></li>
       <li><kbd>S</kbd><div><strong>Mix the layers</strong><p>Move a slider to adjust a layer. Tap its name to mute it, or use S to isolate it. Tap S again to return to your mix.</p></div></li>
       <li><svg aria-hidden="true"><use href="#dice"/></svg><div><strong>Randomize</strong><p>Roll the dice to choose new sounds. Reset restores the original sounds and levels, then rewinds the drop.</p></div></li>
+      <li><svg aria-hidden="true"><use href="#cursor"/></svg><div><strong>Share mix</strong><p>Send your sound choices, levels, mutes, solo and loop setting. The link uses this pack’s published sounds.</p></div></li>
     </ul>
     <button class="primary" id="got-it">Got it</button>
   </dialog>

@@ -2,12 +2,22 @@
 (async function initSampler(){
   const $=s=>document.querySelector(s);
   const preview=document.body.dataset.preview==='true';
+  const bridge=window.parent!==window && window.name==='bcr-sampler';
+  const tell=message=>{if(bridge)window.parent.postMessage(message,location.origin);};
   const catalog='/sample-packs/';
   const message=$('#feedback');
   function notify(text=''){
     message.textContent=text;
     message.classList.toggle('error',Boolean(text));
   }
+  if(bridge) document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href]');
+    if(!a||a.target||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    const url=new URL(a.href);
+    if(url.origin!==location.origin||url.pathname!==catalog)return;
+    e.preventDefault();
+    tell({type:'pack',hash:url.hash});
+  });
   let config;
   try{
     const items=preview ? [{title:'Brostep Pack'}] : await (async()=>{
@@ -400,6 +410,7 @@
     if(playing||starting){pause();return}
     const token=++run;
     starting=true;transport();
+    tell({type:'mix-play'});
     try{
       await unlock();
       if(run!==token)return;
@@ -485,16 +496,76 @@
   document.addEventListener('pointerdown',()=>{usingKeys=false},true);
   document.addEventListener('keydown',e=>{
     if(e.key==='Tab')usingKeys=true;
-    if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||guide.open||details.open||e.target.matches('select'))return;
-    if(e.code==='Space' && !(usingKeys && e.target.matches('button,input,a'))){
+    if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||guide.open||details.open||e.target.matches('select,#mix-url'))return;
+    if(e.code==='Space' && !e.target.matches('#share-mix') && !(usingKeys && e.target.matches('button,input,a'))){
       e.preventDefault();playOrPause();
     }else if(/^[1-5]$/.test(e.key)){
       e.preventDefault();rows[Number(e.key)-1].toggle.click();
     }
   });
   window.addEventListener('pagehide',()=>{if(playing||starting)pause()});
-  setMaster(90);
+  if(bridge)window.addEventListener('message',e=>{
+    if(e.origin===location.origin&&e.source===window.parent&&e.data?.type==='mix-stop'&&(playing||starting))pause();
+  });
+  const share=$('#share-mix'),link=$('#mix-url'),status=$('#link-status'),heading=$('#mix-title');
+  const params=new URLSearchParams(location.search);
+  const preset=window.BCRMix.decode(config,params.get('mix'));
+  if(!preview){
+    $('.share-bar').hidden=false;
+    if(preset){
+      heading.textContent=params.get('weekly')==='1'?'Drop of the Week':'Shared mix';
+      status.textContent='Loaded. Press Play or change any layer.';
+    }else if(params.has('mix')){
+      status.textContent='This mix has changed or expired. The original pack is ready.';
+    }
+  }
+  if(preset){
+    preset.rows.forEach((saved,i)=>{
+      const row=rows[i];
+      row.active=saved.active;
+      row.index=saved.index;
+      row.peaks=shapes[row.sounds[row.index]?.key]||null;
+      setLevel(row,saved.volume);
+    });
+    solo=preset.solo;
+    holdRepeat(preset.loop);
+  }
+  function refreshShare(){
+    link.hidden=true;link.value='';
+    status.textContent='Share these sounds and levels with a link.';
+    heading.textContent='Your mix';
+  }
+  for(const name of ['input','change','click']){
+    $('.deck').addEventListener(name,e=>{
+      if(e.target.closest('.channel-name,.toggle,.solo,select,.fader,#level,#loop,#mute,#reset-mix,#random'))refreshShare();
+    });
+  }
+  link.onclick=()=>link.select();
+  share.onclick=async()=>{
+    if(usable.some(row=>row.waiting||row.failed)){
+      status.textContent='Wait for the sounds to load or choose a different sound before sharing.';
+      return;
+    }
+    const url=window.BCRMix.encode(config,rows,Number(masterInput.value),loopOn,solo).href;
+    const payload={title:title+' · Build Your Drop',url};
+    link.hidden=true;
+    try{
+      if(navigator.share){
+        await navigator.share(payload);
+        status.textContent='Mix shared.';
+      }else{
+        await navigator.clipboard.writeText(url);
+        status.textContent='Mix link copied.';
+        link.value=url;link.hidden=false;
+      }
+    }catch(error){
+      if(error.name==='AbortError')return;
+      status.textContent='Copy the link below.';
+      link.value=url;link.hidden=false;link.focus();link.select();
+    }
+  };
+  setMaster(preset?preset.master:90);
   updateMix();
   transport();
-  choose(usable.map(r=>[r,0]));
+  choose(usable.map(r=>[r,r.index]));
 })();

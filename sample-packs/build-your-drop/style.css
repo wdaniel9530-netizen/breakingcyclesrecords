@@ -374,3 +374,18 @@ dialog .primary{width:100%}
   .after .tip{font-size:.75rem}
 }
 
+
+.share-bar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+ padding:17px 20px;background:linear-gradient(115deg,#10221f,#0c1215);border:1px solid #28443f;
+ border-radius:14px;margin-top:16px}
+.share-bar[hidden],#mix-url[hidden]{display:none}
+.share-bar>div{display:grid;gap:4px;flex:1;min-width:125px}
+#mix-title{font:700 15px/1.25 Inter,Arial,sans-serif}
+#link-status{font:400 12px/1.4 Inter,Arial,sans-serif;color:#bad0cb}
+.mix-button{display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid #53f5d4;
+ color:#53f5d4;min-height:44px;border-radius:24px;padding:0 19px;background:transparent;white-space:nowrap;
+ font:700 12px/1.1 Inter,Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em}
+.mix-button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.mix-button:hover,.mix-button:focus-visible{color:#031412;background:#53f5d4}
+#mix-url{display:block;width:100%;border:1px solid #42645d;color:#fff;background:#07100e;padding:10px;font-size:16px;border-radius:6px}
+@media(max-width:540px){.share-bar{padding:14px 13px;gap:10px}.mix-button{padding:0 12px;font-size:11px}#link-status{font-size:11px}}

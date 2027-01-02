@@ -172,7 +172,14 @@
     else window.addEventListener('resize',resize);
     resize();
     return {
-      setWave,
+      setWave, resize,
+      // The cross-origin player provides peaks, not raw PCM. Follow the
+      // local envelope of its waveform without accessing the stream.
+      energy(){
+        if(!samples || !length)return null;
+        const index=Math.min(samples.length-1,Math.floor(samples.length*pos/length));
+        return samples[index];
+      },
       draw(t,duration) {
         pos=t;length=duration;
         const label=time(t)+' of '+time(duration);
@@ -182,8 +189,8 @@
       }
     };
   }
-  function mount(section,cfg,page) {
-    const root=section.querySelector('#player');
+  function mount(section,cfg,page,onUpdate=()=>{}) {
+    const root=section.querySelector('.bcr-radio');
     const source=soundLink(cfg.soundcloud_url || defaultURL);
     const top=section.querySelector('.line a');
     if (!source) {
@@ -193,18 +200,69 @@
     const isProfile=profileLink(source);
     top.href=source.href;
     top.querySelector('span').textContent=isProfile?'Profile':source.pathname.includes('/sets/')?'Playlist':'Listen';
-    root.innerHTML=markup;
+    const prefix=root.id+'-';
+    root.innerHTML=markup.replace(/(id|aria-controls)="bc-(native|tracks)"/g,
+      (_,attr,id)=>attr+'="'+prefix+id+'"');
+    const miniLogo=document.createElement('a');
+    miniLogo.className='home-credit';
+    miniLogo.target='_blank';
+    miniLogo.rel='noopener noreferrer';
+    miniLogo.innerHTML='<img src="/assets/soundcloud-white.png" width="100" height="12" alt="SoundCloud">';
+    root.querySelector('.bc-info').append(miniLogo);
+    const more=document.createElement('button');
+    more.className='more-player';
+    more.type='button';
+    more.setAttribute('aria-label','More player controls');
+    more.title='More player controls';
+    more.setAttribute('aria-expanded','false');
+    more.innerHTML=svg('<path stroke-width="3.6" d="M5 12h.1M12 12h.1M19 12h.1"/>');
+    root.querySelector('.bc-info').append(more);
+    function extras(open){
+      root.classList.toggle('extra-controls',open);
+      more.setAttribute('aria-expanded',String(open));
+      more.title=open?'Hide player controls':'More player controls';
+      more.setAttribute('aria-label',more.title);
+    }
+    more.onclick=()=>extras(!root.classList.contains('extra-controls'));
+
     const $=selector=>root.querySelector(selector);
     const button=$('.bc-play'), prev=$('.bc-prev'), next=$('.bc-next');
-    const queue=$('.bc-queue'), tracks=$('#bc-tracks'), rows=$('.bc-list');
+    const queue=$('.bc-queue'), tracks=$('#'+prefix+'tracks'), rows=$('.bc-list');
     const sourceLink=$('.bc-origin'), direct=$('.bc-direct'), owner=$('.bc-owner');
-    const native=$('#bc-native'), toggle=$('.bc-reveal'), status=$('.bc-message');
+    const native=$('#'+prefix+'native'), toggle=$('.bc-reveal'), status=$('.bc-message');
     const slider=$('.bc-seek'), scope=createTimeline($('canvas'),slider);
     const picture=$('.bc-picture'), bg=$('.bc-ambient');
     const volume=$('.bc-volume input'), mute=$('.bc-volume button');
     const now=$('.bc-clock span'), end=$('.bc-clock span:last-child');
     const title=$('.bc-title'), artist=$('.bc-artist'), index=$('.bc-index');
-    const featured=cfg.featured || {};
+    native.className='bc-native';
+    let featured=cfg.featured || {};
+    const folded=new Map();
+    const api={
+      root, play:()=>transport(), pause:()=>{if(widget)widget.pause();},
+      next:()=>next.click(),
+      get snapshot(){
+        return {title:title.textContent, artist:artist.textContent, cover:picture.src,
+          playing,ready,position,duration,multi:sounds.length>1,
+          energy:scope.energy(),volume:Number(volume.value),current,source:source.href};
+      },
+      present(nextCfg,nextPage){
+        if(page!==nextPage){
+          folded.set(page,queueOpen);
+          page=nextPage;
+          cfg=nextCfg;
+          featured=cfg.featured||{};
+          queueOpen=folded.get(page)??(cfg.tracklist==='open'||(cfg.tracklist!=='closed'&&page==='soundcloud'));
+          if(sounds.length) {renderTrack();makeList();}
+          else {
+            title.textContent=clean(featured.title)||'Breaking Cycles Records';
+            artist.textContent=clean(featured.artist)||(root.classList.contains('is-waiting')?'Connecting to SoundCloud…':'SoundCloud');
+            cover(asset(featured.cover));
+          }
+        }
+        requestAnimationFrame(scope.resize);
+      }
+    };
     let widget, frame, session=0, revision=0, tick=0;
     let sounds=[], current=-1, position=0, duration=0, ready=false, playing=false, dragging=false;
     let queueOpen=cfg.tracklist==='open' || (cfg.tracklist!=='closed' && page==='soundcloud');
@@ -216,6 +274,7 @@
       if(transient)messageTimeout=setTimeout(()=>message(''),2600);
     }
     function reveal(open) {
+      if(open)extras(true);
       native.hidden=!open;
       toggle.setAttribute('aria-expanded',String(open));
     }
@@ -251,7 +310,8 @@
       const full=clean(obj.title);
       const parts=full.match(/^(.{1,70}?)\s+[-–—]\s+(.+)$/u);
       const name=clean(custom.title) || parts?.[2] || full || 'Track '+pad(i+1);
-      const by=clean(custom.artist) || clean(obj.publisher_metadata?.artist) || parts?.[1] || clean(user.username);
+      const credit=clean(obj.publisher_metadata?.artist);
+      const by=clean(custom.artist) || (page==='home' ? credit.replace(/^Breaking Cycles(?: Records)?\s*,\s*/i,'') : credit) || parts?.[1] || clean(user.username);
       const url=soundLink(obj.permalink_url)?.href || source.href;
       return {name,by,url,owner:clean(user.username),profile:soundLink(user.permalink_url)?.href,
         cover:asset(custom.cover)||asset(obj.artwork_url)||asset(user.avatar_url),
@@ -307,6 +367,7 @@
       end.textContent=duration?time(duration):'–:––';
       slider.disabled=!ready || !duration;
       scope.draw(position,duration);
+      onUpdate(api,'progress');
     }
     function controlState() {
       root.classList.toggle('is-playing',playing);
@@ -322,6 +383,7 @@
       prev.disabled=next.disabled=!ready;
       mute.disabled=volume.disabled=!ready;
       activeRow();
+      onUpdate(api,'state');
     }
     function renderTrack() {
       const item=info(sounds[current],current);
@@ -332,7 +394,7 @@
       owner.hidden=!item.owner;
       owner.textContent=item.owner;
       owner.href=item.profile||item.url;
-      sourceLink.href=direct.href=item.url;
+      miniLogo.href=sourceLink.href=direct.href=item.url;
       cover(item.cover);
       scope.setWave(item.wave);
       root.classList.toggle('bc-single',sounds.length===1);
@@ -346,6 +408,7 @@
       progress(position,item.ms||duration);
       showQueue();
       activeRow();
+      onUpdate(api,'track');
     }
     function select(i) {
       if (i===current || i<0 || i>=sounds.length) return;
@@ -457,6 +520,7 @@
       mute.title=n===0?'Unmute':'Mute';
       mute.setAttribute('aria-label',mute.title);
       widget.setVolume(n);
+      onUpdate(api,'progress');
     }
     volume.oninput=()=>setVolume(+volume.value);
     mute.onclick=()=>setVolume(+volume.value>0 ? 0 : levelBeforeMute);
@@ -489,7 +553,7 @@
       makeList();
       message('');
       owner.hidden=true;
-      sourceLink.href=direct.href=source.href;
+      miniLogo.href=sourceLink.href=direct.href=source.href;
       index.textContent='BCR Radio';
       title.textContent=clean(featured.title)||'Breaking Cycles Records';
       artist.hidden=false;
@@ -599,15 +663,20 @@
       }
       if(window.SC?.Widget) attach();
       else {
-        const sdk=document.createElement('script');
-        sdk.src='https://w.soundcloud.com/player/api.js';
-        sdk.onload=attach;
-        sdk.onerror=unavailable;
-        document.head.append(sdk);
+        if(!sdkReady)sdkReady=new Promise((resolve,reject)=>{
+          const sdk=document.createElement('script');
+          sdk.src='https://w.soundcloud.com/player/api.js';
+          sdk.onload=resolve;
+          sdk.onerror=()=>{sdkReady=null;reject(new Error('Widget API'));};
+          document.head.append(sdk);
+        });
+        sdkReady.then(attach,unavailable);
       }
     }
     window.addEventListener('pagehide',()=>{if(widget && playing)widget.pause();});
     connect();
+    return api;
   }
-  window.BCRRadio={mount};
+  let sdkReady;
+  window.BCRRadio={mount,sourceFor:cfg=>soundLink(cfg.soundcloud_url||defaultURL)?.href};
 })();

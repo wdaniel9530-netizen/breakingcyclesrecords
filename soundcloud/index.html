@@ -6,144 +6,117 @@
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="#050809" name="theme-color"/>
 <meta content="Breaking Cycles Records. Discover our latest releases and listen on SoundCloud." name="description"/>
-<title>SoundCloud · Breaking Cycles Records</title>
-<style>
-:root{color-scheme:dark;--a:#53f5d4;--black:#050809;--text:#f5f8f7;--pad:clamp(22px,6vw,132px);--head:74px}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;background:var(--black)}
-body,h1,h2,p{margin:0}
-body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none;transition:color .18s,background .18s,box-shadow .18s}
-a:hover{color:var(--a)}a:focus-visible{outline:2px solid var(--a);outline-offset:4px}
-svg{width:20px;height:20px;flex:none}
-header{position:sticky;z-index:4;top:0;background:rgba(5,8,9,.87);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
-header:after{content:"";position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#4d7f7761 20%,#53676559 80%,transparent)}
-.bar,.wrap,footer{padding-inline:var(--pad);max-width:1800px;margin:auto}
-.bar,nav,.contact,.demo,.line,.tag,footer,.social,.label{display:flex;align-items:center}
-.bar,.line,footer{justify-content:space-between}
-.bar{height:var(--head)}
-nav,.contact{height:100%}nav{gap:clamp(28px,3.5vw,72px)}
-nav a,.demo,.line a,.social,footer{font-size:13px;letter-spacing:.105em;font-weight:700;text-transform:uppercase}
-nav a{height:100%;display:flex;align-items:center;color:#ced4d4;position:relative}
-nav a:after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--a);transform:scaleX(0);transition:transform .24s;box-shadow:0 0 15px #53f5d480}
-nav a:hover,body:not(:has(main section:target)) .home,body:has(#releases:target) .releases,body:has(#artists:target) .artists,body:has(#soundcloud:target) .listen{color:var(--a)}
-nav a:hover:after,body:not(:has(main section:target)) .home:after,body:has(#releases:target) .releases:after,body:has(#artists:target) .artists:after,body:has(#soundcloud:target) .listen:after{transform:scaleX(1)}
-.contact{gap:clamp(22px,2.5vw,56px)}
-.social{justify-content:center;min-height:44px}
-.social svg{width:22px;height:22px}
-.demo{gap:10px;background:var(--a);color:#031413;min-height:41px;border-radius:30px;padding:0 22px;letter-spacing:.07em;font-size:12px}
-.demo:hover{color:#041411;background:#95ffe8;box-shadow:0 0 20px #53f5d425}
-.demo svg{width:16px;height:16px}
-.stage{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;text-transform:uppercase;height:max(288px,31vw);height:max(288px,31vw,min(35vw,100svh - 338px));padding:clamp(20px,2vw,40px) 0;background:var(--black)}
-.stage h1{position:absolute;inset:0;z-index:-2;font:700 2rem/1 Arial,sans-serif}
-.stage img{display:block;position:absolute;width:100%;height:auto;top:49%;left:50%;transform:translate(-50%,-46.33%)}
-.stage.custom img{width:100%;height:100%;object-fit:contain;top:0;left:0;transform:none}
-.stage:before{position:absolute;content:"";inset:0;z-index:-1;background:
- linear-gradient(to bottom,var(--black),rgba(5,8,9,.55) calc(var(--fade)*.35),transparent var(--fade),transparent calc(100% - var(--fade)),rgba(5,8,9,.68) calc(100% - var(--fade)*.38),var(--black)),
- linear-gradient(to right,rgba(5,8,9,.93),transparent var(--side),transparent calc(100% - var(--side)),rgba(5,8,9,.93))}
-.stage .tag,.stage p{justify-content:center;text-shadow:0 1px 8px #000,0 1px 4px #000;text-wrap:balance;max-width:92%;overflow-wrap:anywhere}
-.stage .tag{font:700 clamp(11px,.94vw,19px)/1.2 "Courier New",monospace;letter-spacing:.21em;gap:1.15em;color:var(--a)}
-.stage .tag:before,.stage .tag:after{content:"";width:clamp(14px,3vw,60px);height:1px;background:currentColor}
-.stage p{margin-top:auto;font-size:clamp(16px,1.45vw,30px);line-height:1.05;font-style:italic;letter-spacing:.13em;font-weight:900}
-.stage p span,b,.line a,.label svg{color:var(--a)}
-section{scroll-margin-top:var(--head)}
-#soundcloud{padding-block:18px 30px}
-.line{gap:18px;margin-bottom:24px}
-.line a{display:inline-flex;align-items:center;gap:9px;line-height:1.4;text-align:right;justify-content:flex-end;max-width:45%;overflow-wrap:anywhere}
-.line a:hover{color:white}
-h2{font-size:clamp(26px,3.6vw,62px);line-height:1.1;text-transform:uppercase;overflow-wrap:anywhere}
-#soundcloud .line{margin-bottom:14px}.label{font-size:clamp(18px,1.6vw,26px);gap:12px;letter-spacing:-.015em}
-.label svg{width:26px;height:26px}
-iframe{display:block;width:100%;height:190px;border:0;border-radius:6px;background:#0c1012}
-#releases{padding-block:34px 58px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:46px clamp(20px,3vw,55px)}
-.grid a{min-width:0;overflow-wrap:anywhere}
-.grid img{width:100%;display:block;aspect-ratio:1;object-fit:contain;background:black;margin-bottom:19px;border-radius:5px}
-.grid strong{font-size:clamp(20px,2vw,36px);line-height:1.1}
-.grid p{font:500 15px/1.5 "Courier New",monospace;color:#bdcbcb;margin-top:7px}
-.grid a:hover img{outline:2px solid var(--a)}
-#artists{padding-block:24px 64px}
-.roster{display:grid;gap:22px}
-.profile{display:grid;grid-template-columns:minmax(220px,34%) minmax(0,1fr);align-items:center;background:linear-gradient(108deg,#111c1b,#0a1012 72%);border:1px solid #233030;border-radius:6px;overflow:hidden}
-.profile img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#020303}
-.artist-copy{padding:clamp(25px,4vw,68px);overflow-wrap:anywhere}
-.artist-copy h3{font:italic 900 clamp(32px,4.2vw,74px)/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.045em;margin:0}
-.artist-copy h3:after{content:"";display:block;margin:20px 0;height:3px;width:46px;background:var(--a)}
-.artist-copy p{font:400 clamp(16px,1.3vw,21px)/1.6 "Helvetica Neue",Arial,sans-serif;color:#c2cfce;max-width:60ch;white-space:pre-line}
-.artist-copy a{display:inline-flex;align-items:center;gap:10px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--a);padding:13px 0;margin-top:12px}
-.artist-copy a:hover{color:white}
-footer{padding-block:32px;color:#aab6b5;flex-wrap:wrap;gap:20px;border-top:1px solid #ffffff20;font-size:12px}
-footer div{display:flex;gap:24px;color:white}
-.f-sans{font-family:Arial, Helvetica, sans-serif;font-weight:800;letter-spacing:-.035em}
-.f-wide{font-family:Verdana, Geneva, sans-serif;font-weight:700;letter-spacing:.085em}
-.f-mono{font-family:'Courier New', Courier, monospace;font-weight:700;letter-spacing:-.025em}
-.f-editorial{font-family:Georgia, 'Times New Roman', serif;font-weight:700;letter-spacing:-.025em}
-.f-display{font-family:Impact, 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;font-weight:900;letter-spacing:.02em}
-@media(max-width:700px){
- :root{--head:62px;--pad:5vw}
- .bar{padding-inline:4.5vw}
- nav{gap:clamp(13px,4.5vw,27px)}
- nav a,.demo{font-size:clamp(10px,2.8vw,13px);letter-spacing:.035em}
- .social{display:none}
- .demo{padding:0 clamp(12px,3.5vw,24px);min-height:36px;gap:6px}
- .demo svg{width:14px;height:14px}
- .stage{height:clamp(240px,76vw,351px);padding:clamp(23px,6.7vw,32px) 0}
- .stage img{width:clamp(100%,calc(80% + 232px),147%)}
- .stage .tag{font-size:clamp(10px,2.7vw,12px);letter-spacing:.11em;gap:.9em}
- .stage p{font-size:clamp(15px,4vw,20px);letter-spacing:.095em}
- .line{margin-bottom:18px;gap:12px}
- .line a{font-size:12px;letter-spacing:.06em}
- .label{gap:9px}.label svg{width:22px}
- iframe{height:166px}
- #soundcloud{padding-block:14px 12px}
- #releases{padding-block:30px 42px}
- .grid{gap:32px;grid-template-columns:minmax(0,1fr)}
- .grid img{margin-bottom:15px}
- #artists{padding-block:10px 40px}
- .profile{grid-template-columns:minmax(0,1fr)}
- .artist-copy{padding:24px}
- .artist-copy h3{font-size:clamp(31px,8.8vw,50px)}
- .artist-copy h3:after{margin:15px 0}
- .bar:has(.artists) nav{gap:clamp(10px,3vw,21px)}
- .bar:has(.artists) nav a{font-size:clamp(10px,2.72vw,13px);letter-spacing:.012em}
- footer{font-size:11px}
-}
-@media(max-width:465px){
- .bar:has(.artists) .send{display:none}
- .bar:has(.artists) .demo{padding:0 10px;gap:5px}
-}
-@media(max-width:355px){
- .bar:has(.artists) .demo span{display:none}
- .bar:has(.artists) .demo svg{display:block}
- .bar:has(.artists) .demo{min-width:36px;padding:0}
-}
-@media(max-width:365px){.demo svg{display:none}nav{gap:3.5vw}.label{font-size:16px}.line a{font-size:11px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-
-body{min-height:100vh;display:flex;flex-direction:column}main{flex:1}nav a{color:var(--text)!important}nav a[aria-current=page]{color:var(--a)!important}nav a:after{transform:scaleX(0)!important}nav a[aria-current=page]:after{transform:scaleX(1)!important}.demo{background:var(--button,var(--a))}main h2,main h3,main strong,.stage p{color:var(--title,var(--text))}main .grid p,main .artist-copy p{color:var(--text)}.profile{border-color:var(--border)}footer{border-color:var(--border)}.editable-description{white-space:pre-line;line-height:1.6;margin:0 0 18px;overflow-wrap:anywhere}.editable-description:empty{display:none}</style>
-<link rel="stylesheet" href="/assets/radio.css?v=bcr5">
+<title>SoundCloud | Breaking Cycles Records</title>
+<link rel="icon" type="image/svg+xml" href="/sample-packs/build-your-drop/brand.svg?v=bcr4#emblem">
+<link rel="stylesheet" href="/assets/base.css?v=bcr6">
+<link rel="stylesheet" href="/assets/radio.css?v=bcr6">
+<link rel="stylesheet" href="/assets/home.css?v=bcr6">
 </head>
-<body data-page="soundcloud" id="inicio">
+<body id="inicio" data-page="soundcloud">
 <header>
 <div class="bar">
-<nav aria-label="Main navigation"><a class="home" href="/">Home</a><a class="releases" href="/releases/">Releases</a><a class="artists" href="/artists/">Artists</a><a aria-current="page" class="listen" href="/soundcloud/">SoundCloud</a><a href="/sample-packs/">Sample Packs</a></nav>
+<button id="menu" type="button" aria-controls="navigation" aria-expanded="false"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" fill="none" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h13"/></svg><span>Menu</span></button>
+<nav id="navigation" aria-label="Main navigation"><a class="home" href="/">Home</a><a class="releases" href="/releases/">Releases</a><a class="artists" href="/artists/">Artists</a><a class="listen" aria-current="page" href="/soundcloud/">SoundCloud</a><a href="/sample-packs/">Sample Packs</a></nav>
 <div class="contact"><a aria-label="Instagram" class="social" href="https://instagram.com/breakingcyclesrecsofficial"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="18" rx="5" width="18" x="3" y="3"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.55" cy="6.7" fill="currentColor" r=".6"></circle></svg></a><a aria-label="Send demo" class="demo" href="mailto:breakingcyclesrecords@gmail.com?subject=Demo" title="Send demo"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="m21 3-6.5 18-3.8-7.7L3 9.5Z M10.7 13.3 21 3"></path></svg><span><span class="send">Send </span>demo</span></a></div>
 </div>
 </header>
-<main>
-
-<section class="wrap" id="soundcloud">
-<div class="line"><h2 class="label"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" viewbox="0 0 26 24"><path d="M3 10v5m5-9v13M13 3v18m5-14v10m5-8v5"></path></svg><span id="player-title">SoundCloud</span></h2><a href="https://soundcloud.com/breaking-cycles-ww" target="_blank" rel="noopener noreferrer"><span>Profile</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-<p class="editable-description" id="editable-description"></p>
+<main tabindex="-1">
+<div id="home-hero" hidden data-view="home">
+  <div class="masthead"><h1><img loading="lazy" alt="Breaking Cycles Records" src="/assets/image-0.webp" width="1672" height="941"></h1><div class="halo" aria-hidden="true"></div></div>
+  <div class="hero-message"><p class="hero-copy">Rewind the <span>Future</span></p>
+    <p class="tagline">Independent brostep &amp; dubstep label</p></div>
+</div>
+<div class="wrap" id="soundcloud" data-view="radio"><section class="radio-surface">
+<div class="line"><h2 class="label"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" viewbox="0 0 26 24"><path d="M3 10v5m5-9v13M13 3v18m5-14v10m5-8v5"></path></svg><span class="player-title" id="player-title">SoundCloud</span></h2><a href="https://soundcloud.com/breaking-cycles-ww" class="cloud-link" target="_blank" rel="noopener noreferrer"><span>Profile</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="all-releases" href="/releases/">All releases<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+<p class="editable-description" ></p>
 <div class="bcr-radio" id="player" role="region" aria-labelledby="player-title">
   <a class="bcr-fallback" href="https://soundcloud.com/breaking-cycles-ww" target="_blank" rel="noopener noreferrer">Listen on SoundCloud</a>
 </div>
+</section></div>
+<div class="wrap" id="home-stories" hidden data-view="features">
+  <section id="producer" hidden>
+    <a class="producer-card">
+      <img alt="" class="speaker">
+      <div class="producer-copy">
+        <div class="eyebrow"></div>
+        <h2>Build your <span>drop</span></h2>
+        <p></p>
+        <div class="mint-button"><span>Try sampler</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></div>
+      </div>
+    </a>
+  </section>
+  <div class="shortcuts"><a href="/sample-packs/">Sample Packs<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a><a href="/artists/">Artists</a><a class="ig-shortcut" href="https://instagram.com/breakingcyclesrecsofficial" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+  <div class="editorial">
+    <section id="week" hidden>
+      <div class="eyebrow"></div>
+      <h2>Drop of the <span>week</span></h2>
+      <p class="week-sub"></p>
+      <div class="layers"></div>
+      <a class="mix-link"><span>Remix this drop</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+    </section>
+    <section id="spotlight" hidden>
+      <img class="portrait" alt="" loading="lazy">
+      <div class="spot-copy"><div class="eyebrow"></div><h2></h2>
+        <p></p><a class="mix-link" href="/artists/"><span>Meet the artist</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </section>
+  </div>
+  <section id="soon" hidden><h2></h2><div class="calendar"></div></section>
+</div>
+<section aria-labelledby="artists-title" class="wrap" id="artists" hidden data-view="artists">
+<div class="line"><h2 class="f-sans" id="artists-title"><b>//</b> Artists</h2></div>
+<div class="roster"></div>
 </section>
-
-
+<section class="wrap" id="releases" hidden data-view="releases">
+<div class="line"><h2 class="f-sans"><b>//</b> Releases</h2><a href="https://soundcloud.com/breaking-cycles-ww/tracks">All tracks</a></div>
+<div class="grid"></div>
+</section>
+<section class="wrap packs" hidden data-view="samplepacks"><div class="arsenal-hero"><div class="pack-kicker">BCR® — PRODUCER RESOURCES</div><h1>SOUND<br>ARSENAL<span>.</span></h1><p>Exceptional sounds. Unlimited destruction.<br>Made by producers, for producers.</p></div><div class="pack-grid" id="pack-grid"></div></section>
+<div id="mixer-slot" hidden data-view="sampler"></div>
+<noscript>Turn on JavaScript to play music and browse the catalog.</noscript>
 </main>
 <footer>© Breaking Cycles Records<div><a href="https://instagram.com/breakingcyclesrecsofficial">Instagram</a><a href="mailto:breakingcyclesrecords@gmail.com">Contact</a></div></footer>
-<script defer src="/assets/radio.js?v=bcr5"></script>
-<script defer src="/assets/site.js?v=bcr5"></script>
+<aside id="now-playing" aria-label="Now playing" hidden>
+  <div class="dock-content">
+    <button type="button" class="dock-toggle" aria-label="Pause"></button>
+    <a class="dock-source" href="/soundcloud/"><img alt=""><span><strong></strong><small></small></span></a>
+    <button type="button" class="dock-next" aria-label="Next track"></button>
+    <button type="button" class="dock-close" aria-label="Stop and close player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    <div class="dock-progress"></div>
+  </div>
+</aside>
+<template id="pack-preview">
+  <div class="pack-preview" role="group">
+    <div class="pp-info">
+      <span class="pp-label">Audio preview</span>
+      <span class="pp-clock" aria-hidden="true"><span class="pp-now">0:00</span><span class="pp-slash"> / </span><span class="pp-total">–:––</span></span>
+    </div>
+    <div class="pp-controls">
+      <button class="pp-play" type="button" aria-label="Play preview">
+        <svg class="pp-start" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 4.9a1 1 0 0 1 1.51-.86l11.6 7.1a1 1 0 0 1 0 1.72l-11.6 7.1A1 1 0 0 1 7 19.1z"/></svg>
+        <svg class="pp-stop" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="5.5" y="4.5" width="4.6" height="15" rx="1"/><rect x="13.9" y="4.5" width="4.6" height="15" rx="1"/></svg>
+      </button>
+      <div class="pp-track">
+        <div class="pp-shape" aria-hidden="true"><div class="pp-rail"></div><canvas></canvas></div>
+        <span class="pp-cursor" aria-hidden="true"></span>
+        <input type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek in preview" disabled>
+      </div>
+      <button class="pp-mute" type="button" aria-label="Mute preview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9h4l5-4v14l-5-4H3z"/>
+          <path class="pp-loud" d="M15.5 8.5a5 5 0 0 1 0 7M18.6 5.5a9 9 0 0 1 0 13"/>
+          <path class="pp-quiet" d="M16 9l6 6m0-6-6 6"/>
+        </svg>
+      </button>
+    </div>
+    <span class="pp-message" role="status"></span>
+  </div>
+</template>
+<script defer src="/sample-packs/player.js?v=bcr6"></script>
+<script defer src="/sample-packs/build-your-drop/catalog.js?v=bcr6"></script>
+<script defer src="/sample-packs/build-your-drop/mixes.js?v=bcr6"></script>
+<script defer src="/assets/radio.js?v=bcr6"></script>
+<script defer src="/assets/home.js?v=bcr6"></script>
+<script defer src="/assets/site.js?v=bcr6"></script>
 </body>
 </html>

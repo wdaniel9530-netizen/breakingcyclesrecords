@@ -3,25 +3,93 @@
 (() => {
   const { CMS, h, BCRDropCatalog } = window;
   function selectForm(){
-    const packs = /^#\/collections\/content\/entries\/samplepacks(?:[/?]|$)/.test(location.hash);
+    const packs = /^#\/collections\/content\/entries\/(?:samplepacks|settings)(?:[/?]|$)/.test(location.hash);
     document.documentElement.classList.toggle('bcr-pack-page',packs);
   }
   window.addEventListener('hashchange',selectForm);
   selectForm();
   // Share the exact public URL parser with the purchase field, including on mobile.
+  // Local analysis only. Persist one normalized low-frequency level per 40 ms.
+  async function analyzeBass(file){
+    if(!file||!file.size||file.size>65*1024*1024)throw Error('Elegí un archivo de audio de hasta 65 MB.');
+    const Offline=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+    if(!Offline)throw Error('Este navegador no puede analizar audio. La iluminación normal seguirá funcionando.');
+    const rate=16000,ctx=new Offline(1,1,rate);
+    const buffer=await ctx.decodeAudioData(await file.arrayBuffer());
+    if(buffer.duration<1||buffer.duration>1200)throw Error('Usá un audio de entre un segundo y veinte minutos.');
+    const span=Math.round(buffer.sampleRate*.04);
+    const out=new Float32Array(Math.ceil(buffer.length/span));
+    const coef=1-Math.exp(-2*Math.PI*135/buffer.sampleRate);
+    // Three cascaded one-pole filters attenuate upper harmonics; measure
+    // each channel separately to avoid cancellation on wide stereo bass.
+    for(let c=0;c<Math.min(2,buffer.numberOfChannels);c++){
+      const input=buffer.getChannelData(c);
+      let a=0,b=0,d=0;
+      for(let k=0;k<out.length;k++){
+        const start=k*span,stop=Math.min(input.length,start+span);
+        let sum=0;
+        for(let i=start;i<stop;i++){
+          a+=coef*(input[i]-a);b+=coef*(a-b);d+=coef*(b-d);
+          sum+=d*d;
+        }
+        out[k]+=sum/(stop-start);
+      }
+    }
+    const top=out.slice().sort()[Math.floor(out.length*.985)];
+    if(!(top>1e-9))throw Error('No se detectó señal suficiente. Probá con otro archivo.');
+    const data=Array.from(out,x=>String.fromCharCode(Math.round(Math.min(1,Math.sqrt(x/top))*255))).join('');
+    return '1.'+Math.round(buffer.duration*1000)+'.'+btoa(data);
+  }
+  function bassControl(ctrl){
+    const value=String(ctrl.props.value||'');
+    const length=Math.round(Number(value.split('.')[1])/1000);
+    const loaded=length>0&&Number.isFinite(length);
+    const note=loaded?'Graves preparados · '+Math.floor(length/60)+':'+String(length%60).padStart(2,'0'):'Se usa la forma de onda de SoundCloud.';
+    return h('div',{style:{padding:'12px',font:'14px/1.5 system-ui',border:'1px solid #d7e0df',borderRadius:'6px',background:'white',color:'#183235'}},
+      h('input',{type:'file',id:ctrl.props.forID,accept:'audio/*,.mp3,.wav,.m4a',style:{maxWidth:'100%'},
+        onChange:async e=>{
+          const input=e.currentTarget, status=input.nextElementSibling;
+          const file=input.files?.[0];if(!file)return;
+          input.disabled=true;
+          status.textContent='Analizando los graves en tu dispositivo…';
+          try{
+            const result=await analyzeBass(file);
+            if(input.isConnected){status.textContent='Graves preparados.';ctrl.props.onChange(result);}
+          }catch(err){
+            status.textContent=(err.name==='Error'?err.message:'No se pudo leer el audio. Probá con un MP3.')+' '+note;
+          }finally{input.disabled=false;input.value='';}
+        }}),
+      h('div',{role:'status',style:{marginTop:'9px'}},note),
+      loaded&&h('button',{type:'button',style:{padding:'8px 12px',background:'#edf4f3',border:'1px solid #94a9a6',color:'#143532',marginTop:'8px',borderRadius:'4px'},
+        onClick:()=>ctrl.props.onChange('')},'Quitar análisis'));
+  }
+  // Existing settings predate these fields. The native form supplies an empty value
+  // for a missing boolean, while the public home shows that section by default.
+  const flags=CMS?.getWidget?.('boolean');
+  const switches=['hero','glow','description','release','persistent','producers','links','week','calendar','artist'];
+  if(h&&flags?.control){
+    function Flag(props){
+      if(switches.includes(props.field?.get('name')) && props.field?.get('default')===true &&
+         props.value!==true && props.value!==false)return h(flags.control,{...props,value:true});
+      return h(flags.control,props);
+    }
+    CMS.registerWidget('boolean',Flag,flags.preview,flags.schema);
+  }
   const stringWidget = CMS?.getWidget?.('string');
   if (h && BCRDropCatalog?.storeLink && stringWidget?.control?.prototype?.render) {
     class ShopString extends stringWidget.control {
       render() {
+        if(this.props.field?.get('name')==='bass_map')return bassControl(this);
         const input = super.render();
         if (this.props.field?.get('name') !== 'purchase_url') return input;
         const href = BCRDropCatalog.storeLink(this.props.value);
+        const warning=href&&/^(?:www\.)?pollitos\.com$/i.test(new URL(href).hostname);
         const note = href
           ? h('a',{href,target:'_blank',rel:'noopener noreferrer'},'Probar enlace de compra · '+href)
           : String(this.props.value||'').trim()
             ? 'Revisá el enlace. El botón no se mostrará con esta dirección.'
             : 'Agregá un enlace para mostrar el botón de compra.';
-        return h('div',{},input,h('div',{role:'status',style:{
+        return h('div',{},input,warning&&h('p',{style:{color:'#8b4308'}},'Este enlace apunta a pollitos.com. Verificá que sea la tienda del pack antes de promocionarlo.'),h('div',{role:'status',style:{
           font:'500 13px/1.5 system-ui,sans-serif',padding:'7px 4px 0',
           wordBreak:'break-word',color:href?'#075c53':'#803908'}},note));
       }

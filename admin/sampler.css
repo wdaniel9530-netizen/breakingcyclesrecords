@@ -40,7 +40,7 @@
 .bcr-panel [class*="-ControlContainer"]:has(>.bcr-appearance){margin-top:0}
 .bcr-appearance>[class*="-ControlContainer"]:first-child{margin-top:10px}
 @media(max-width:800px){
-  /* Only the Sample Packs editor uses this layout. The library and the other files stay native. */
+  /* Home settings and the Sample Packs editor use this layout. The library and the other files stay native. */
   .bcr-pack-page #nc-root [class*="-EditorContainer"],
   .bcr-pack-page #nc-root [class*="-ToolbarContainer"],
   .bcr-pack-page #nc-root [class*="-Editor "]{
