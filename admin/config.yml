@@ -6,6 +6,8 @@ backend:
   auth_endpoint: auth
 media_folder: assets/uploads
 public_folder: /assets/uploads
+locale: es
+logo_url: /sample-packs/build-your-drop/brand.svg
 collections:
 - name: content
   label: Contenido y diseño
@@ -24,7 +26,7 @@ collections:
       - label: Artista
         name: artist
         widget: string
-      - label: Artwork
+      - label: Portada
         name: artwork
         widget: image
       - label: Enlace
@@ -109,7 +111,7 @@ collections:
         widget: text
         required: false
         hint: "Se muestra bajo el eslogan. Si queda vacío dice Independent brostep & dubstep label. Podés ocultarla en Mostrar u ocultar secciones."
-      - label: Canción destacada en Inicio · Enlace de SoundCloud
+      - label: Enlace de SoundCloud para Inicio
         name: soundcloud_url
         widget: string
         hint: Para elegir el lanzamiento pegá el enlace público de la canción. Si pegás un perfil o playlist se destaca la primera pista. Revisá también los datos personalizados y la iluminación de la primera pista.
@@ -439,8 +441,17 @@ collections:
         label: Título
         widget: string
         required: true
+      - name: creator
+        label: Productor / vendedor
+        widget: string
+        required: false
+      - name: paypal_url
+        label: Enlace de pago PayPal del productor
+        widget: string
+        required: false
+        hint: Pegá el enlace HTTPS de pago comercial generado por el productor para este pack. Si está vacío se conserva el enlace de compra externo.
       - name: purchase_url
-        label: Enlace de compra (Purchase URL)
+        label: Enlace de compra externo
         widget: string
         required: false
         hint: Pegá el enlace del producto. Si escribís solo el dominio, se agrega https:// al abrirlo.
@@ -949,11 +960,11 @@ collections:
         widget: string
         required: false
       - name: soundcloud_url
-        label: SoundCloud preview URL
+        label: Enlace de la demo en SoundCloud
         widget: string
         required: false
       - name: preview
-        label: Archivo de audio preview
+        label: Audio de muestra
         widget: file
         required: false
       - name: published

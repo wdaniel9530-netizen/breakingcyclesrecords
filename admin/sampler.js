@@ -85,13 +85,13 @@
         const href = BCRDropCatalog.storeLink(this.props.value);
         const warning=href&&/^(?:www\.)?pollitos\.com$/i.test(new URL(href).hostname);
         const note = href
-          ? h('a',{href,target:'_blank',rel:'noopener noreferrer'},'Probar enlace de compra · '+href)
+          ? h('a',{href,target:'_blank',rel:'noopener noreferrer'},'Probar tienda externa · '+href)
           : String(this.props.value||'').trim()
-            ? 'Revisá el enlace. El botón no se mostrará con esta dirección.'
-            : 'Agregá un enlace para mostrar el botón de compra.';
+            ? 'Revisá la dirección de la tienda externa.'
+            : 'Opcional si ya usás PayPal.';
         return h('div',{},input,warning&&h('p',{style:{color:'#8b4308'}},'Este enlace apunta a pollitos.com. Verificá que sea la tienda del pack antes de promocionarlo.'),h('div',{role:'status',style:{
           font:'500 13px/1.5 system-ui,sans-serif',padding:'7px 4px 0',
-          wordBreak:'break-word',color:href?'#075c53':'#803908'}},note));
+          wordBreak:'break-word',color:href?'#075c53':'#50656e'}},note));
       }
     }
     CMS.registerWidget('string',ShopString,stringWidget.preview,stringWidget.schema);
@@ -217,5 +217,6 @@
     return h('main',{style:{font:'15px/1.5 system-ui,sans-serif',color:'#20313c',padding:'12px'}},
       ...packs.filter(Boolean).map((pack,index)=>h('div',{key:index},previewCard(pack,getAsset,false))));
   }
+  window.BCRSamplerPreview = previewCard;
   CMS.registerPreviewTemplate('samplepacks',PackPreview);
 })();

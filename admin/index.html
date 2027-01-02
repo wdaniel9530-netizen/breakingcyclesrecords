@@ -1,20 +1,76 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Breaking Cycles Admin</title>
-  <link rel="cms-config-url" type="text/yaml" href="/admin/config.yml?v=bcr6">
-  <link rel="stylesheet" href="/admin/sampler.css?v=bcr6">
+  <meta name="theme-color" content="#090e11">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Panel de control · Breaking Cycles</title>
+  <link rel="icon" href="/sample-packs/build-your-drop/brand.svg#emblem">
+  <link rel="cms-config-url" type="text/yaml" href="/admin/config.yml?v=bcr7">
+  <link rel="stylesheet" href="/admin/sampler.css?v=bcr7">
+  <link rel="stylesheet" href="/admin/panel.css?v=bcr7">
 </head>
 <body>
+  <noscript>Activá JavaScript para editar Breaking Cycles.</noscript>
+  <div id="bc-nav" hidden>
+    <img src="/sample-packs/build-your-drop/brand.svg" alt="Breaking Cycles Records">
+    <a href="/" target="_blank" rel="noopener">Ver web <i data-icon="out"></i></a>
+  </div>
+  <main id="bc-desk" hidden>
+    <div class="bc-welcome">
+      <h1>Panel de <em>control</em></h1>
+      <span class="bc-stamp"><i data-icon="branch"></i> GitHub <b>/</b> main</span>
+    </div>
+    <a class="bc-feature" href="#/collections/content/entries/settings" data-area="cover">
+      <span class="bc-kicker"><i data-icon="home"></i> HOME</span>
+      <strong>Página de inicio</strong>
+      <span class="bc-caption">Portada, textos y secciones</span>
+      <span class="bc-cta">Editar inicio <i data-icon="right"></i></span>
+    </a>
+    <section aria-label="Accesos rápidos" class="bc-shortcuts">
+      <a href="#/collections/content/entries/settings" data-area="banner"><i data-icon="picture"></i>Banner de Inicio</a>
+      <a href="#/collections/content/entries/settings" data-area="single"><i data-icon="music"></i>Canción destacada</a>
+      <a href="#/collections/content/entries/samplepacks" data-sale="true"><i data-icon="bag"></i>Precio y compra</a>
+    </section>
+    <h2>Contenido y diseño</h2>
+    <div id="bc-cards">
+      <a href="#/collections/content/entries/releases" style="--tone:#68e9d2">
+        <i data-icon="disc"></i><strong>Lanzamientos</strong><span>Canciones y portadas</span>
+      </a>
+      <a href="#/collections/content/entries/artists" style="--tone:#c2a8ff">
+        <i data-icon="artists"></i><strong>Artistas</strong><span>Fotos y biografías</span>
+      </a>
+      <a href="#/collections/content/entries/samplepacks" style="--tone:#ffd297">
+        <i data-icon="layers"></i><strong>Sample packs</strong><span>Venta, audio y sampler</span>
+      </a>
+      <a href="#/collections/content/entries/settings" data-area="cloud" style="--tone:#ff9d83">
+        <i data-icon="sound"></i><strong>SoundCloud</strong><span>Reproductor de la pestaña</span>
+      </a>
+      <a href="#/collections/content/entries/settings" data-area="design-home" style="--tone:#84bdff">
+        <i data-icon="palette"></i><strong>Diseño</strong><span>Colores y tipografías</span>
+      </a>
+      <button type="button" id="bc-assets" style="--tone:#e499ce">
+        <i data-icon="folder"></i><strong>Archivos</strong><span>Imágenes y audios</span>
+      </button>
+    </div>
+    <div class="bc-footer">
+      <span>BREAKING CYCLES RECORDS</span>
+      <a href="/admin/?classic=1#/">Panel clásico</a>
+    </div>
+  </main>
+  <div id="bc-tools" hidden>
+    <i id="bc-section-icon"></i>
+    <select aria-label="Qué querés editar" id="bc-section" hidden></select>
+    <strong id="bc-heading" hidden></strong>
+    <button type="button" id="bc-quickview" aria-expanded="false"><i data-icon="eye"></i><span>Vista previa</span></button>
+  </div>
   <script>window.CMS_MANUAL_INIT = true;</script>
-  <script src="/sample-packs/build-your-drop/catalog.js?v=bcr6"></script>
-  <script
-    src="https://cdn.jsdelivr.net/npm/decap-cms@3/dist/decap-cms.js"
-    onerror="document.body.innerText='Error al cargar Decap CMS'">
-  </script>
-  <script src="/admin/sampler.js?v=bcr6"></script>
+  <script src="/sample-packs/build-your-drop/catalog.js?v=bcr-paypal-1"></script>
+  <script src="https://cdn.jsdelivr.net/npm/decap-cms@3.20.0/dist/decap-cms.js"
+          onerror="document.body.innerText='No se pudo cargar el editor. Revisá tu conexión y recargá la página.'"></script>
+  <script src="/admin/sampler.js?v=bcr7"></script>
+  <script src="/admin/panel.js?v=bcr7"></script>
   <script>if (window.CMS) window.CMS.init();</script>
 </body>
 </html>
